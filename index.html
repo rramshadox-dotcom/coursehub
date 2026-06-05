@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnHub — Online Courses Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <style>
+:root {
+  --clr-bg:#0b0f1a;--clr-surface:#111827;--clr-card:#161d2e;--clr-border:rgba(255,255,255,0.07);
+  --clr-text:#e8ecf4;--clr-muted:#8b95ab;--clr-accent:#4f8ef7;--clr-accent2:#7c5cfc;
+  --clr-accent3:#06d6a0;--clr-white:#ffffff;
+  --font-display:'Syne',sans-serif;--font-body:'DM Sans',sans-serif;
+  --radius-sm:8px;--radius-md:16px;--radius-lg:24px;
+  --shadow-card:0 4px 24px rgba(0,0,0,0.35),0 1px 3px rgba(0,0,0,0.25);
+  --transition:0.3s cubic-bezier(0.4,0,0.2,1);--nav-h:72px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-body);background:var(--clr-bg);color:var(--clr-text);line-height:1.7;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+.container{width:min(1200px,92vw);margin-inline:auto}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15;letter-spacing:-0.02em}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.8rem;border-radius:50px;font-family:var(--font-body);font-size:.95rem;font-weight:500;transition:var(--transition);white-space:nowrap;cursor:pointer}
+.btn-primary{background:linear-gradient(135deg,var(--clr-accent),var(--clr-accent2));color:#fff;box-shadow:0 4px 20px rgba(79,142,247,0.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(79,142,247,0.45)}
+.btn-outline{background:transparent;color:var(--clr-text);border:1.5px solid var(--clr-border)}
+.btn-outline:hover{border-color:var(--clr-accent);color:var(--clr-accent);background:rgba(79,142,247,0.07)}
+.btn-white{background:#fff;color:#0b0f1a;font-weight:600;box-shadow:0 4px 20px rgba(255,255,255,0.15)}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,255,255,0.25)}
+.btn-ghost{background:rgba(255,255,255,0.1);color:#fff;border:1.5px solid rgba(255,255,255,0.2)}
+.btn-ghost:hover{background:rgba(255,255,255,0.18)}
+.section-header{text-align:center;margin-bottom:3.5rem}
+.section-tag{display:inline-block;padding:.3rem 1rem;border-radius:50px;background:rgba(79,142,247,0.12);border:1px solid rgba(79,142,247,0.25);color:var(--clr-accent);font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1rem}
+.section-header h2{font-size:clamp(1.9rem,3.5vw,2.8rem);color:var(--clr-white);margin-bottom:.75rem}
+.section-header p{font-size:1.05rem;color:var(--clr-muted);max-width:520px;margin-inline:auto}
+
+/* ── HEADER ── */
+.header{position:fixed;inset:0 0 auto;z-index:1000;height:var(--nav-h);display:flex;align-items:center;transition:background var(--transition),box-shadow var(--transition)}
+.header.scrolled{background:rgba(11,15,26,0.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 1px 0 var(--clr-border)}
+.nav-container{width:min(1200px,92vw);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.logo{font-family:var(--font-display);font-size:1.55rem;font-weight:800;color:var(--clr-white);flex-shrink:0}
+.logo span{color:var(--clr-accent)}
+.nav-menu{display:flex;align-items:center;gap:.25rem}
+.nav-menu>li{position:relative}
+.nav-menu>li>a{display:flex;align-items:center;gap:.35rem;padding:.5rem .85rem;border-radius:var(--radius-sm);font-size:.9rem;font-weight:500;color:var(--clr-muted);transition:color var(--transition),background var(--transition)}
+.nav-menu>li>a:hover,.nav-menu>li>a.active{color:var(--clr-white);background:rgba(255,255,255,0.06)}
+.nav-menu>li>a .fa-chevron-down{font-size:.65rem;transition:transform var(--transition)}
+.nav-menu>li.has-dropdown:hover>a .fa-chevron-down{transform:rotate(180deg)}
+.dropdown{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(8px);background:var(--clr-surface);border:1px solid var(--clr-border);border-radius:var(--radius-md);padding:.5rem;min-width:220px;opacity:0;pointer-events:none;transition:opacity var(--transition),transform var(--transition);box-shadow:var(--shadow-card)}
+.has-dropdown:hover .dropdown,.has-dropdown:focus-within .dropdown{opacity:1;pointer-events:all;transform:translateX(-50%) translateY(0)}
+.dropdown li a{display:flex;align-items:center;gap:.75rem;padding:.7rem 1rem;border-radius:var(--radius-sm);font-size:.875rem;color:var(--clr-muted);transition:color var(--transition),background var(--transition)}
+.dropdown li a i{width:16px;color:var(--clr-accent);font-size:.85rem}
+.dropdown li a:hover{color:var(--clr-white);background:rgba(255,255,255,0.05)}
+.nav-login{color:var(--clr-muted)!important}
+.nav-cta{background:linear-gradient(135deg,var(--clr-accent),var(--clr-accent2))!important;color:#fff!important;padding:.5rem 1.25rem!important;border-radius:50px!important;font-weight:600!important;font-size:.875rem!important}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(79,142,247,0.4)}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--clr-text);border-radius:2px;transition:var(--transition);transform-origin:center}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.active span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:calc(var(--nav-h) + 3rem) 1rem 6rem}
+.hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 80% 70% at 50% -10%,rgba(79,142,247,0.18) 0%,transparent 70%),radial-gradient(ellipse 60% 50% at 90% 50%,rgba(124,92,252,0.12) 0%,transparent 60%),var(--clr-bg)}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.25;animation:orbDrift 8s ease-in-out infinite alternate}
+.orb-1{width:500px;height:500px;background:var(--clr-accent);top:-150px;left:-100px;animation-delay:0s}
+.orb-2{width:400px;height:400px;background:var(--clr-accent2);bottom:-100px;right:-80px;animation-delay:-3s}
+.orb-3{width:250px;height:250px;background:var(--clr-accent3);top:40%;left:60%;animation-delay:-5s}
+@keyframes orbDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(30px,-30px) scale(1.05)}}
+.grid-overlay{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black,transparent)}
+.hero-inner{position:relative;z-index:2;width:min(1200px,92vw);display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem 1rem;border-radius:50px;border:1px solid rgba(79,142,247,0.3);background:rgba(79,142,247,0.1);font-size:.8rem;font-weight:500;color:var(--clr-accent);margin-bottom:1.5rem;animation:fadeUp .7s ease-out both}
+.hero-badge i{color:#fbbf24}
+.hero-content h1{font-size:clamp(2.4rem,4.5vw,3.8rem);color:var(--clr-white);margin-bottom:1.25rem;animation:fadeUp .7s .1s ease-out both}
+.hero-content h1 em{font-style:normal;background:linear-gradient(135deg,var(--clr-accent),var(--clr-accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-content p{font-size:1.1rem;color:var(--clr-muted);max-width:460px;margin-bottom:2rem;animation:fadeUp .7s .2s ease-out both}
+.cta-buttons{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem;animation:fadeUp .7s .3s ease-out both}
+.hero-social-proof{display:flex;align-items:center;gap:.75rem;animation:fadeUp .7s .4s ease-out both}
+.avatars{display:flex}
+.avatar-placeholder{width:34px;height:34px;border-radius:50%;border:2px solid var(--clr-bg);margin-left:-8px;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:#fff;flex-shrink:0}
+.avatar-placeholder:first-child{margin-left:0}
+.avatar-placeholder.a1{background:linear-gradient(135deg,#f472b6,#db2777)}
+.avatar-placeholder.a2{background:linear-gradient(135deg,#60a5fa,#2563eb)}
+.avatar-placeholder.a3{background:linear-gradient(135deg,#34d399,#059669)}
+.avatar-placeholder.a4{background:linear-gradient(135deg,#fbbf24,#d97706)}
+.hero-social-proof p{font-size:.85rem;color:var(--clr-muted)}
+.hero-social-proof strong{color:#fbbf24}
+.hero-visual{position:relative;height:380px;animation:fadeUp .7s .2s ease-out both}
+.hero-card{position:absolute;background:rgba(22,29,46,0.85);border:1px solid var(--clr-border);border-radius:var(--radius-md);padding:1.25rem 1.5rem;backdrop-filter:blur(20px);box-shadow:var(--shadow-card)}
+.hero-card:first-child{top:50%;left:0;right:0;transform:translateY(-50%)}
+.hero-card-sm{bottom:10px;right:0;display:flex;align-items:center;gap:.6rem;padding:.75rem 1.1rem;font-size:.85rem;font-weight:500;color:var(--clr-accent3);width:auto}
+.hero-card-xs{top:20px;right:0;display:flex;align-items:center;gap:.6rem;padding:.65rem 1rem;font-size:.8rem;color:var(--clr-muted);width:auto}
+.hcard-top{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.hcard-icon{width:44px;height:44px;border-radius:var(--radius-sm);background:rgba(79,142,247,0.15);display:flex;align-items:center;justify-content:center;color:var(--clr-accent);font-size:1.1rem;flex-shrink:0}
+.hcard-label{font-size:.75rem;color:var(--clr-muted);margin-bottom:.15rem}
+.hcard-title{font-size:.95rem;font-weight:600;color:var(--clr-white)}
+.progress-bar-wrap{height:6px;border-radius:99px;background:rgba(255,255,255,0.08);overflow:hidden;margin-bottom:.5rem}
+.progress-bar-fill{height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,var(--clr-accent),var(--clr-accent2));animation:progressLoad 1.5s .8s ease-out both}
+@keyframes progressLoad{from{width:0}to{width:var(--w)}}
+.hcard-progress{font-size:.75rem;color:var(--clr-muted)}
+@keyframes floating{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 10px))}}
+@keyframes floatingSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.floating{animation:floating 3.5s ease-in-out infinite}
+.floating-slow{animation:floatingSlow 5s ease-in-out infinite}
+.hero-scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--clr-muted);font-size:.75rem;z-index:2;animation:fadeUp 1s 1s ease-out both}
+.scroll-mouse{width:22px;height:34px;border:2px solid var(--clr-muted);border-radius:12px;position:relative;opacity:.5}
+.scroll-wheel{position:absolute;top:5px;left:50%;transform:translateX(-50%);width:3px;height:6px;background:var(--clr-muted);border-radius:2px;animation:scrollWheel 1.6s ease-in-out infinite}
+@keyframes scrollWheel{0%,100%{opacity:1;transform:translateX(-50%) translateY(0)}60%{opacity:0;transform:translateX(-50%) translateY(10px)}}
+
+/* ── STATS ── */
+.stats{padding:4rem 1rem;background:var(--clr-surface);border-top:1px solid var(--clr-border);border-bottom:1px solid var(--clr-border)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.stat-item{text-align:center;padding:1.5rem 1rem}
+.stat-item>*{display:inline}
+.stat-number{font-family:var(--font-display);font-size:clamp(2.2rem,4vw,3rem);font-weight:800;background:linear-gradient(135deg,var(--clr-accent),var(--clr-accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-suffix{font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.2rem);font-weight:700;background:linear-gradient(135deg,var(--clr-accent),var(--clr-accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-item p{display:block;margin-top:.35rem;font-size:.875rem;color:var(--clr-muted);font-weight:400}
+
+/* ── FEATURES ── */
+.features{padding:6rem 1rem}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.feature-card{background:var(--clr-card);border:1px solid var(--clr-border);border-radius:var(--radius-lg);padding:2rem;transition:transform var(--transition),border-color var(--transition),box-shadow var(--transition)}
+.feature-card:hover{transform:translateY(-4px);border-color:rgba(79,142,247,0.25);box-shadow:0 12px 40px rgba(79,142,247,0.1)}
+.feature-icon{width:52px;height:52px;border-radius:var(--radius-sm);background:rgba(79,142,247,0.12);display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:var(--clr-accent);margin-bottom:1.25rem}
+.feature-card h3{font-size:1.05rem;font-weight:700;color:var(--clr-white);margin-bottom:.6rem}
+.feature-card p{font-size:.9rem;color:var(--clr-muted);line-height:1.6}
+
+/* ── COURSES ── */
+.courses-section{padding:6rem 1rem;background:var(--clr-surface)}
+.courses-filters{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem}
+.filter-btn{padding:.5rem 1.25rem;border-radius:50px;font-size:.875rem;font-weight:500;color:var(--clr-muted);background:var(--clr-card);border:1px solid var(--clr-border);transition:var(--transition);cursor:pointer}
+.filter-btn:hover,.filter-btn.active{background:rgba(79,142,247,0.12);border-color:rgba(79,142,247,0.35);color:var(--clr-accent)}
+.courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+
+/* ── COURSE CARD ── */
+.course-card{background:var(--clr-card);border:1px solid var(--clr-border);border-radius:var(--radius-lg);overflow:hidden;transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition);cursor:pointer;display:flex;flex-direction:column}
+.course-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,0.4);border-color:rgba(79,142,247,0.2)}
+.course-image{position:relative;overflow:hidden;flex-shrink:0}
+.course-img-placeholder{width:100%;height:200px;display:flex;align-items:center;justify-content:center;font-size:3rem;transition:transform .5s ease;flex-shrink:0}
+.course-card:hover .course-img-placeholder{transform:scale(1.05)}
+.course-img-placeholder.theme-dev{background:linear-gradient(135deg,rgba(79,142,247,0.3) 0%,rgba(124,92,252,0.2) 100%)}
+.course-img-placeholder.theme-ai{background:linear-gradient(135deg,rgba(6,214,160,0.25) 0%,rgba(79,142,247,0.2) 100%)}
+.course-img-placeholder.theme-mkt{background:linear-gradient(135deg,rgba(251,191,36,0.25) 0%,rgba(239,68,68,0.15) 100%)}
+.course-badge{position:absolute;top:12px;left:12px;padding:.25rem .65rem;border-radius:50px;background:#fbbf24;color:#0b0f1a;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;z-index:2}
+.course-badge.new{background:var(--clr-accent3)}
+.course-overlay{position:absolute;inset:0;background:rgba(11,15,26,0.65);display:flex;align-items:center;justify-content:center;gap:.5rem;color:#fff;font-size:1rem;font-weight:600;opacity:0;transition:opacity var(--transition)}
+.course-overlay i{font-size:2rem}
+.course-card:hover .course-overlay{opacity:1}
+.course-body{padding:1.25rem 1.4rem 1.4rem;display:flex;flex-direction:column;flex:1}
+.course-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.75rem}
+.course-tags span{padding:.2rem .65rem;border-radius:50px;background:rgba(79,142,247,0.1);border:1px solid rgba(79,142,247,0.2);color:var(--clr-accent);font-size:.72rem;font-weight:500}
+.course-body h3{font-size:1rem;font-weight:700;color:var(--clr-white);margin-bottom:.5rem;line-height:1.35}
+.course-body>p{font-size:.85rem;color:var(--clr-muted);margin-bottom:1rem;line-height:1.55;flex:1}
+.course-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--clr-border)}
+.course-rating{display:flex;align-items:center;gap:.3rem;font-size:.875rem;font-weight:600;color:var(--clr-white)}
+.course-rating i{color:#fbbf24}
+.course-rating span{color:var(--clr-muted);font-weight:400}
+.course-price{font-family:var(--font-display);font-size:1.2rem;font-weight:800;background:linear-gradient(135deg,var(--clr-accent),var(--clr-accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.course-footer{display:flex;gap:1.25rem}
+.course-footer span{display:flex;align-items:center;gap:.35rem;font-size:.8rem;color:var(--clr-muted)}
+.course-footer i{color:var(--clr-accent);font-size:.75rem}
+.course-instructor{display:flex;align-items:center;gap:.5rem;margin-bottom:.75rem;padding-bottom:.75rem;border-bottom:1px solid var(--clr-border)}
+.course-instructor-avatar{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:#fff;flex-shrink:0}
+.course-instructor-name{font-size:.8rem;color:var(--clr-muted)}
+.course-instructor-name strong{color:var(--clr-text);font-weight:500}
+.course-students{display:inline-flex;align-items:center;gap:.3rem;font-size:.75rem;color:var(--clr-muted);margin-top:.35rem}
+.course-students i{color:var(--clr-accent3);font-size:.7rem}
+.course-card.hidden{display:none}
+.courses-cta{text-align:center;margin-top:3rem}
+
+/* ── COURSE ACTION BUTTONS ── */
+.course-action-row{display:flex;gap:.5rem;margin-top:1rem}
+.course-enroll-btn{display:flex;align-items:center;justify-content:center;gap:.4rem;flex:1;padding:.6rem;border-radius:var(--radius-sm);background:rgba(79,142,247,0.1);border:1px solid rgba(79,142,247,0.2);color:var(--clr-accent);font-size:.82rem;font-weight:600;cursor:pointer;transition:var(--transition);font-family:var(--font-body)}
+.course-enroll-btn:hover{background:rgba(79,142,247,0.2);border-color:rgba(79,142,247,0.4);transform:translateY(-1px)}
+.course-quiz-btn{display:flex;align-items:center;justify-content:center;gap:.4rem;flex:1;padding:.6rem;border-radius:var(--radius-sm);background:rgba(6,214,160,0.08);border:1px solid rgba(6,214,160,0.2);color:var(--clr-accent3);font-size:.82rem;font-weight:600;cursor:pointer;transition:var(--transition);font-family:var(--font-body)}
+.course-quiz-btn:hover{background:rgba(6,214,160,0.18);border-color:rgba(6,214,160,0.4);transform:translateY(-1px)}
+.course-cert-btn{display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.6rem 1rem;border-radius:var(--radius-sm);background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.2);color:#fbbf24;font-size:.82rem;font-weight:600;cursor:pointer;transition:var(--transition);font-family:var(--font-body)}
+.course-cert-btn:hover{background:rgba(251,191,36,0.18);transform:translateY(-1px)}
+.course-cert-btn.locked{color:var(--clr-muted);border-color:var(--clr-border);background:transparent;cursor:not-allowed}
+.course-cert-btn.locked:hover{transform:none;background:transparent}
+.completed-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .65rem;border-radius:50px;background:rgba(6,214,160,0.12);border:1px solid rgba(6,214,160,0.25);color:var(--clr-accent3);font-size:.72rem;font-weight:600;margin-bottom:.5rem}
+
+/* ── CTA BAND ── */
+.cta-band{padding:5rem 1rem;background:linear-gradient(135deg,rgba(79,142,247,0.15) 0%,rgba(124,92,252,0.15) 100%);border-top:1px solid var(--clr-border);border-bottom:1px solid var(--clr-border)}
+.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.cta-text h2{font-size:clamp(1.6rem,3vw,2.4rem);color:var(--clr-white);margin-bottom:.5rem}
+.cta-text p{color:var(--clr-muted);font-size:1rem}
+.cta-actions{display:flex;gap:1rem;flex-shrink:0;flex-wrap:wrap}
+
+/* ── FOOTER ── */
+.footer{padding:4.5rem 1rem 0;background:var(--clr-surface);border-top:1px solid var(--clr-border)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand .footer-logo{font-size:1.4rem;margin-bottom:.75rem;display:inline-block}
+.footer-brand p{font-size:.875rem;color:var(--clr-muted);max-width:260px;line-height:1.65;margin-bottom:1.5rem}
+.social-links{display:flex;gap:.6rem}
+.social-links a{width:36px;height:36px;border-radius:var(--radius-sm);background:var(--clr-card);border:1px solid var(--clr-border);display:flex;align-items:center;justify-content:center;font-size:.875rem;color:var(--clr-muted);transition:var(--transition)}
+.social-links a:hover{background:var(--clr-accent);border-color:var(--clr-accent);color:#fff;transform:translateY(-2px)}
+.footer-col h4{font-family:var(--font-display);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--clr-white);margin-bottom:1.25rem}
+.footer-col a,.footer-col p{display:flex;align-items:center;gap:.5rem;font-size:.875rem;color:var(--clr-muted);margin-bottom:.65rem;transition:color var(--transition)}
+.footer-col a:hover{color:var(--clr-accent)}
+.footer-col i{width:14px;font-size:.8rem;color:var(--clr-accent)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;padding:1.5rem 0;border-top:1px solid var(--clr-border);font-size:.825rem;color:var(--clr-muted)}
+.footer-bottom i{color:#ef4444}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in-view{opacity:1;transform:translateY(0)}
+.reveal-child{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}
+.in-view .reveal-child{opacity:1;transform:translateY(0)}
+.in-view .reveal-child:nth-child(1){transition-delay:.05s}
+.in-view .reveal-child:nth-child(2){transition-delay:.12s}
+.in-view .reveal-child:nth-child(3){transition-delay:.19s}
+.in-view .reveal-child:nth-child(4){transition-delay:.26s}
+.in-view .reveal-child:nth-child(5){transition-delay:.33s}
+.in-view .reveal-child:nth-child(6){transition-delay:.40s}
+
+/* ── YouTube Modal ── */
+.yt-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:9999;align-items:center;justify-content:center;padding:1rem}
+.yt-overlay.open{display:flex}
+.yt-box{position:relative;width:min(860px,95vw);background:var(--clr-card);border-radius:var(--radius-lg);border:1px solid var(--clr-border);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,0.7);animation:fadeUp .3s ease-out}
+.yt-head{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.4rem;border-bottom:1px solid var(--clr-border)}
+.yt-head-title{font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--clr-white)}
+.yt-close{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.08);border:1px solid var(--clr-border);color:var(--clr-muted);font-size:1rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition)}
+.yt-close:hover{background:rgba(255,255,255,0.18);color:#fff}
+.yt-ratio{position:relative;padding-bottom:56.25%;height:0}
+.yt-ratio iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+
+/* ── All Courses Modal ── */
+.ac-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:9998;align-items:flex-start;justify-content:center;overflow-y:auto;padding:2rem 1rem}
+.ac-overlay.open{display:flex}
+.ac-box{background:var(--clr-surface);border-radius:var(--radius-lg);border:1px solid var(--clr-border);width:min(1100px,100%);padding:2.5rem;margin:auto;animation:fadeUp .3s ease-out}
+.ac-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem}
+.ac-head h2{font-family:var(--font-display);font-size:1.6rem;color:var(--clr-white)}
+.ac-close{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.08);border:1px solid var(--clr-border);color:var(--clr-muted);font-size:1.1rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition)}
+.ac-close:hover{background:rgba(255,255,255,0.18);color:#fff}
+.ac-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.ac-card{background:var(--clr-card);border:1px solid var(--clr-border);border-radius:var(--radius-md);overflow:hidden;cursor:pointer;transition:transform var(--transition),border-color var(--transition),box-shadow var(--transition)}
+.ac-card:hover{transform:translateY(-4px);border-color:rgba(79,142,247,0.3);box-shadow:0 12px 40px rgba(0,0,0,0.4)}
+.ac-img-wrap{width:100%;height:160px;display:flex;align-items:center;justify-content:center;font-size:2.5rem}
+.ac-img-wrap.theme-dev{background:linear-gradient(135deg,rgba(79,142,247,0.3),rgba(124,92,252,0.2))}
+.ac-img-wrap.theme-ai{background:linear-gradient(135deg,rgba(6,214,160,0.25),rgba(79,142,247,0.2))}
+.ac-img-wrap.theme-mkt{background:linear-gradient(135deg,rgba(251,191,36,0.25),rgba(239,68,68,0.15))}
+.ac-img-wrap.theme-py{background:linear-gradient(135deg,rgba(99,102,241,0.3),rgba(79,142,247,0.2))}
+.ac-img-wrap.theme-ds{background:linear-gradient(135deg,rgba(6,214,160,0.2),rgba(99,102,241,0.25))}
+.ac-img-wrap.theme-react{background:linear-gradient(135deg,rgba(79,142,247,0.25),rgba(6,214,160,0.15))}
+.ac-img-wrap.theme-seo{background:linear-gradient(135deg,rgba(251,191,36,0.2),rgba(239,68,68,0.1))}
+.ac-img-wrap.theme-ml{background:linear-gradient(135deg,rgba(124,92,252,0.3),rgba(6,214,160,0.15))}
+.ac-body{padding:1rem 1.1rem 1.2rem}
+.ac-tags{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.5rem}
+.ac-tags span{padding:.15rem .55rem;border-radius:50px;background:rgba(79,142,247,0.1);border:1px solid rgba(79,142,247,0.2);color:var(--clr-accent);font-size:.7rem;font-weight:500}
+.ac-body h3{font-size:.95rem;font-weight:700;color:var(--clr-white);margin-bottom:.35rem;line-height:1.3}
+.ac-meta{display:flex;justify-content:space-between;align-items:center;margin-top:.6rem}
+.ac-rating{font-size:.8rem;color:#fbbf24;font-weight:600}
+.ac-price{font-family:var(--font-display);font-size:1rem;font-weight:800;background:linear-gradient(135deg,var(--clr-accent),var(--clr-accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ac-info{display:flex;gap:1rem;margin-top:.5rem}
+.ac-info span{font-size:.75rem;color:var(--clr-muted);display:flex;align-items:center;gap:.25rem}
+.ac-info i{color:var(--clr-accent);font-size:.7rem}
+.ac-badge{display:inline-block;margin-bottom:.5rem;padding:.2rem .55rem;border-radius:50px;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.ac-badge.best{background:#fbbf24;color:#0b0f1a}
+.ac-badge.new{background:var(--clr-accent3);color:#0b0f1a}
+/* Quiz button inside ac-card */
+.ac-quiz-btn{display:flex;align-items:center;justify-content:center;gap:.35rem;width:100%;margin-top:.75rem;padding:.55rem;border-radius:var(--radius-sm);background:rgba(6,214,160,0.08);border:1px solid rgba(6,214,160,0.2);color:var(--clr-accent3);font-size:.78rem;font-weight:600;cursor:pointer;transition:var(--transition);font-family:var(--font-body)}
+.ac-quiz-btn:hover{background:rgba(6,214,160,0.18);border-color:rgba(6,214,160,0.4);transform:translateY(-1px)}
+
+/* ══════════════════════════════════════════
+   QUIZ MODAL
+══════════════════════════════════════════ */
+.quiz-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:10000;align-items:center;justify-content:center;padding:1rem}
+.quiz-overlay.open{display:flex}
+.quiz-box{background:var(--clr-surface);border:1px solid var(--clr-border);border-radius:var(--radius-lg);width:min(680px,96vw);max-height:90vh;overflow-y:auto;box-shadow:0 40px 100px rgba(0,0,0,0.8);animation:fadeUp .3s ease-out}
+.quiz-head{display:flex;align-items:center;justify-content:space-between;padding:1.4rem 1.75rem;border-bottom:1px solid var(--clr-border);position:sticky;top:0;background:var(--clr-surface);z-index:2}
+.quiz-head-left h3{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--clr-white)}
+.quiz-head-left span{font-size:.8rem;color:var(--clr-muted)}
+.quiz-close{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid var(--clr-border);color:var(--clr-muted);font-size:1rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition)}
+.quiz-close:hover{background:rgba(255,255,255,0.15);color:#fff}
+.quiz-progress-track{height:4px;background:rgba(255,255,255,0.07)}
+.quiz-progress-bar{height:100%;background:linear-gradient(90deg,var(--clr-accent),var(--clr-accent2));transition:width .4s ease;width:0%}
+.quiz-body{padding:2rem 1.75rem}
+.quiz-q-number{font-size:.78rem;font-weight:600;color:var(--clr-accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.6rem}
+.quiz-question{font-size:1.08rem;font-weight:600;color:var(--clr-white);margin-bottom:1.5rem;line-height:1.45}
+.quiz-options{display:flex;flex-direction:column;gap:.65rem}
+.quiz-option{display:flex;align-items:center;gap:.9rem;padding:.9rem 1.1rem;border-radius:var(--radius-sm);border:1.5px solid var(--clr-border);background:rgba(255,255,255,0.02);cursor:pointer;transition:var(--transition);font-size:.92rem;color:var(--clr-muted)}
+.quiz-option:hover:not(.locked){border-color:rgba(79,142,247,0.4);background:rgba(79,142,247,0.06);color:var(--clr-text)}
+.quiz-option.selected{border-color:var(--clr-accent);background:rgba(79,142,247,0.1);color:var(--clr-white)}
+.quiz-option.correct{border-color:var(--clr-accent3);background:rgba(6,214,160,0.1);color:var(--clr-white)}
+.quiz-option.wrong{border-color:#ef4444;background:rgba(239,68,68,0.08);color:var(--clr-white)}
+.quiz-option.locked{cursor:default}
+.quiz-option-marker{width:30px;height:30px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.8rem;font-weight:700}
+.quiz-option.correct .quiz-option-marker{background:var(--clr-accent3);border-color:var(--clr-accent3);color:#0b0f1a}
+.quiz-option.wrong .quiz-option-marker{background:#ef4444;border-color:#ef4444;color:#fff}
+.quiz-option.selected:not(.correct):not(.wrong) .quiz-option-marker{background:var(--clr-accent);border-color:var(--clr-accent);color:#fff}
+.quiz-feedback{margin-top:1rem;padding:.75rem 1rem;border-radius:var(--radius-sm);font-size:.875rem;display:none}
+.quiz-feedback.show{display:block}
+.quiz-feedback.good{background:rgba(6,214,160,0.1);border:1px solid rgba(6,214,160,0.25);color:var(--clr-accent3)}
+.quiz-feedback.bad{background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);color:#f87171}
+.quiz-nav{display:flex;align-items:center;justify-content:space-between;margin-top:1.75rem;padding-top:1.25rem;border-top:1px solid var(--clr-border)}
+.quiz-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.65rem 1.4rem;border-radius:50px;font-family:var(--font-body);font-size:.875rem;font-weight:600;cursor:pointer;transition:var(--transition);border:none}
+.quiz-btn-primary{background:linear-gradient(135deg,var(--clr-accent),var(--clr-accent2));color:#fff}
+.quiz-btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(79,142,247,0.4)}
+.quiz-btn-primary:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.quiz-btn-ghost{background:rgba(255,255,255,0.06);color:var(--clr-muted);border:1px solid var(--clr-border)}
+.quiz-btn-ghost:hover{color:var(--clr-text);background:rgba(255,255,255,0.1)}
+.quiz-score-screen{padding:2.5rem 1.75rem;text-align:center}
+.quiz-score-ring{width:120px;height:120px;margin:0 auto 1.5rem;position:relative}
+.quiz-score-ring svg{transform:rotate(-90deg)}
+.quiz-score-ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.quiz-score-pct{font-family:var(--font-display);font-size:1.8rem;font-weight:800;color:var(--clr-white)}
+.quiz-score-label{font-size:.7rem;color:var(--clr-muted);margin-top:.1rem}
+.quiz-score-title{font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:var(--clr-white);margin-bottom:.5rem}
+.quiz-score-sub{font-size:.95rem;color:var(--clr-muted);margin-bottom:2rem}
+.quiz-score-actions{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+.quiz-score-stat{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .9rem;border-radius:50px;font-size:.8rem;font-weight:600;margin-bottom:1rem}
+.quiz-score-stat.pass{background:rgba(6,214,160,0.12);color:var(--clr-accent3);border:1px solid rgba(6,214,160,0.25)}
+.quiz-score-stat.fail{background:rgba(239,68,68,0.1);color:#f87171;border:1px solid rgba(239,68,68,0.2)}
+
+/* ══════════════════════════════════════════
+   CERTIFICATE MODAL
+══════════════════════════════════════════ */
+.cert-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:10001;align-items:center;justify-content:center;padding:1rem}
+.cert-overlay.open{display:flex}
+.cert-box{background:var(--clr-surface);border:1px solid var(--clr-border);border-radius:var(--radius-lg);width:min(820px,96vw);box-shadow:0 40px 100px rgba(0,0,0,0.9);animation:fadeUp .35s ease-out;overflow:hidden}
+.cert-modal-head{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem;border-bottom:1px solid var(--clr-border)}
+.cert-modal-head span{font-size:.875rem;color:var(--clr-muted)}
+.cert-close{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid var(--clr-border);color:var(--clr-muted);font-size:1rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition)}
+.cert-close:hover{background:rgba(255,255,255,0.15);color:#fff}
+#certCanvas{display:block;width:100%;padding:2.5rem 3rem 3rem;background:var(--clr-card);font-family:var(--font-display)}
+.cert-watermark{position:relative}
+.cert-border-outer{border:2px solid rgba(79,142,247,0.35);border-radius:var(--radius-md);padding:2rem 2.5rem;position:relative;text-align:center}
+.cert-border-inner{border:1px solid rgba(79,142,247,0.15);border-radius:var(--radius-sm);padding:1.5rem;position:relative}
+.cert-corner{position:absolute;width:28px;height:28px;border-color:var(--clr-accent)}
+.cert-corner.tl{top:-1px;left:-1px;border-top:2px solid;border-left:2px solid;border-radius:4px 0 0 0}
+.cert-corner.tr{top:-1px;right:-1px;border-top:2px solid;border-right:2px solid;border-radius:0 4px 0 0}
+.cert-corner.bl{bottom:-1px;left:-1px;border-bottom:2px solid;border-left:2px solid;border-radius:0 0 0 4px}
+.cert-corner.br{bottom:-1px;right:-1px;border-bottom:2px solid;border-right:2px solid;border-radius:0 0 4px 0}
+.cert-logo{font-family:var(--font-display);font-size:1.2rem;font-weight:800;color:var(--clr-white);margin-bottom:1.25rem}
+.cert-logo span{color:var(--clr-accent)}
+.cert-title{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--clr-muted);margin-bottom:.5rem}
+.cert-headline{font-size:clamp(1.3rem,3vw,1.9rem);font-weight:800;color:var(--clr-white);margin-bottom:.35rem}
+.cert-subtitle{font-size:.85rem;color:var(--clr-muted);margin-bottom:1.5rem}
+.cert-name-line{font-size:clamp(1.5rem,4vw,2.4rem);font-weight:800;background:linear-gradient(135deg,var(--clr-accent),var(--clr-accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.25rem;min-height:2.8rem}
+.cert-divider{width:120px;height:2px;background:linear-gradient(90deg,transparent,var(--clr-accent),transparent);margin:.9rem auto}
+.cert-course-label{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--clr-muted);margin-bottom:.3rem}
+.cert-course-name{font-size:clamp(1rem,2.5vw,1.3rem);font-weight:700;color:var(--clr-white);margin-bottom:1.5rem}
+.cert-meta-row{display:flex;justify-content:center;gap:2.5rem;flex-wrap:wrap;margin-top:.5rem}
+.cert-meta-item{text-align:center}
+.cert-meta-item .label{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--clr-muted);display:block;margin-bottom:.2rem}
+.cert-meta-item .value{font-size:.875rem;font-weight:600;color:var(--clr-text)}
+.cert-score-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .9rem;border-radius:50px;background:rgba(6,214,160,0.12);border:1px solid rgba(6,214,160,0.3);color:var(--clr-accent3);font-size:.8rem;font-weight:700;margin-top:1.2rem}
+.cert-actions{display:flex;gap:.75rem;justify-content:center;padding:1.25rem 1.5rem;border-top:1px solid var(--clr-border);background:var(--clr-surface)}
+.cert-action-btn{display:inline-flex;align-items:center;gap:.45rem;padding:.65rem 1.5rem;border-radius:50px;font-family:var(--font-body);font-size:.875rem;font-weight:600;cursor:pointer;transition:var(--transition);border:none}
+.cert-dl-btn{background:linear-gradient(135deg,var(--clr-accent),var(--clr-accent2));color:#fff;box-shadow:0 4px 16px rgba(79,142,247,0.3)}
+.cert-dl-btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(79,142,247,0.4)}
+.cert-share-btn{background:rgba(255,255,255,0.07);color:var(--clr-text);border:1px solid var(--clr-border)}
+.cert-share-btn:hover{background:rgba(255,255,255,0.13)}
+
+/* ── Name input modal ── */
+.name-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:10002;align-items:center;justify-content:center;padding:1rem}
+.name-overlay.open{display:flex}
+.name-box{background:var(--clr-surface);border:1px solid var(--clr-border);border-radius:var(--radius-lg);width:min(440px,96vw);padding:2rem;animation:fadeUp .3s ease-out;text-align:center}
+.name-box h3{font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:var(--clr-white);margin-bottom:.4rem}
+.name-box p{font-size:.875rem;color:var(--clr-muted);margin-bottom:1.25rem}
+.name-input{width:100%;padding:.8rem 1rem;border-radius:var(--radius-sm);background:rgba(255,255,255,0.05);border:1.5px solid var(--clr-border);color:var(--clr-white);font-family:var(--font-body);font-size:.95rem;outline:none;transition:var(--transition);margin-bottom:1rem}
+.name-input:focus{border-color:var(--clr-accent);background:rgba(79,142,247,0.06)}
+.name-input::placeholder{color:var(--clr-muted)}
+
+/* ══════════════════════════════════════════
+   LOGIN MODAL  ← NEW
+══════════════════════════════════════════ */
+.login-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:10003;align-items:center;justify-content:center;padding:1rem}
+.login-overlay.open{display:flex}
+.login-box{background:var(--clr-surface);border:1px solid var(--clr-border);border-radius:var(--radius-lg);width:min(460px,96vw);overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,0.85);animation:fadeUp .3s ease-out}
+.login-top{padding:2rem 2rem 0;text-align:center}
+.login-logo{font-family:var(--font-display);font-size:1.5rem;font-weight:800;color:var(--clr-white);margin-bottom:.5rem}
+.login-logo span{color:var(--clr-accent)}
+.login-tabs{display:flex;background:rgba(255,255,255,0.04);border-radius:50px;padding:.25rem;margin:1.25rem 0 0;border:1px solid var(--clr-border)}
+.login-tab{flex:1;padding:.5rem;border-radius:50px;font-size:.875rem;font-weight:600;color:var(--clr-muted);cursor:pointer;transition:var(--transition);text-align:center;border:none;background:none;font-family:var(--font-body)}
+.login-tab.active{background:linear-gradient(135deg,var(--clr-accent),var(--clr-accent2));color:#fff;box-shadow:0 2px 12px rgba(79,142,247,0.3)}
+.login-body{padding:1.5rem 2rem 2rem}
+.login-field{margin-bottom:1rem}
+.login-field label{display:block;font-size:.8rem;font-weight:600;color:var(--clr-muted);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.06em}
+.login-input{width:100%;padding:.8rem 1rem;border-radius:var(--radius-sm);background:rgba(255,255,255,0.04);border:1.5px solid var(--clr-border);color:var(--clr-white);font-family:var(--font-body);font-size:.95rem;outline:none;transition:var(--transition)}
+.login-input:focus{border-color:var(--clr-accent);background:rgba(79,142,247,0.05)}
+.login-input::placeholder{color:var(--clr-muted)}
+.login-input-wrap{position:relative}
+.login-input-wrap .login-input{padding-right:2.8rem}
+.login-eye{position:absolute;right:.85rem;top:50%;transform:translateY(-50%);color:var(--clr-muted);cursor:pointer;font-size:.9rem;transition:color var(--transition)}
+.login-eye:hover{color:var(--clr-accent)}
+.login-forgot{display:block;text-align:right;font-size:.8rem;color:var(--clr-accent);margin-top:.35rem;cursor:pointer;transition:opacity var(--transition)}
+.login-forgot:hover{opacity:.75}
+.login-submit{width:100%;padding:.85rem;border-radius:50px;background:linear-gradient(135deg,var(--clr-accent),var(--clr-accent2));color:#fff;font-family:var(--font-body);font-size:.95rem;font-weight:700;cursor:pointer;border:none;margin-top:.5rem;transition:var(--transition);box-shadow:0 4px 20px rgba(79,142,247,0.3)}
+.login-submit:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(79,142,247,0.45)}
+.login-divider{display:flex;align-items:center;gap:.75rem;margin:1.25rem 0;color:var(--clr-muted);font-size:.8rem}
+.login-divider::before,.login-divider::after{content:'';flex:1;height:1px;background:var(--clr-border)}
+.login-social{display:flex;gap:.75rem}
+.login-social-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.7rem;border-radius:var(--radius-sm);background:rgba(255,255,255,0.04);border:1.5px solid var(--clr-border);color:var(--clr-text);font-family:var(--font-body);font-size:.85rem;font-weight:500;cursor:pointer;transition:var(--transition)}
+.login-social-btn:hover{border-color:rgba(79,142,247,0.4);background:rgba(79,142,247,0.06);color:var(--clr-accent)}
+.login-close{position:absolute;top:1rem;right:1rem;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid var(--clr-border);color:var(--clr-muted);font-size:.9rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition)}
+.login-close:hover{background:rgba(255,255,255,0.15);color:#fff}
+.login-box-wrap{position:relative}
+.login-terms{text-align:center;font-size:.75rem;color:var(--clr-muted);margin-top:1rem}
+.login-terms a{color:var(--clr-accent)}
+.login-error{background:rgba(239,68,68,0.09);border:1px solid rgba(239,68,68,0.25);color:#f87171;border-radius:var(--radius-sm);padding:.6rem .9rem;font-size:.83rem;margin-bottom:.9rem;display:none}
+.login-error.show{display:block}
+.login-success{background:rgba(6,214,160,0.09);border:1px solid rgba(6,214,160,0.25);color:var(--clr-accent3);border-radius:var(--radius-sm);padding:.6rem .9rem;font-size:.83rem;margin-bottom:.9rem;display:none;text-align:center}
+.login-success.show{display:block}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .features-grid{grid-template-columns:repeat(2,1fr)}
+  .courses-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
+  .hero-inner{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .ac-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  :root{--nav-h:64px}
+  .hamburger{display:flex}
+  .nav-menu{position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;background:rgba(11,15,26,0.98);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);flex-direction:column;align-items:flex-start;padding:1.5rem 1.5rem 2rem;gap:.1rem;overflow-y:auto;transform:translateX(100%);transition:transform var(--transition);border-left:1px solid var(--clr-border);z-index:999}
+  .nav-menu.open{transform:translateX(0)}
+  .nav-menu>li{width:100%}
+  .nav-menu>li>a{padding:.75rem .5rem;font-size:1rem}
+  .dropdown{position:static;transform:none !important;opacity:1;pointer-events:all;background:rgba(255,255,255,0.03);border:none;border-left:2px solid var(--clr-border);margin-left:1rem;border-radius:0;padding:.25rem 0;display:none;box-shadow:none}
+  .has-dropdown:hover .dropdown,.has-dropdown:focus-within .dropdown{transform:none !important}
+  .has-dropdown.open .dropdown{display:block}
+  .nav-menu>li.has-dropdown.open>a .fa-chevron-down{transform:rotate(180deg)}
+  .nav-cta{display:inline-flex !important;margin-top:.5rem;width:100%;justify-content:center;padding:.75rem 1.5rem !important;font-size:1rem !important}
+  .courses-grid{grid-template-columns:1fr}
+  .features-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:1.5rem}
+  .footer-brand p{max-width:100%}
+  .cta-inner{flex-direction:column;text-align:center}
+  .cta-actions{justify-content:center}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .ac-grid{grid-template-columns:1fr}
+  .cta-buttons{flex-direction:column;align-items:flex-start}
+  .ac-box{padding:1.5rem 1rem}
+  .ac-head h2{font-size:1.3rem}
+  .quiz-body{padding:1.5rem 1.25rem}
+  .quiz-head{padding:1rem 1.25rem}
+  #certCanvas{padding:1.5rem 1.25rem 2rem}
+  .cert-meta-row{gap:1.25rem}
+  .login-body{padding:1.25rem 1.5rem 1.5rem}
+  .login-top{padding:1.5rem 1.5rem 0}
+  .login-social{flex-direction:column}
+}
+@media(max-width:480px){
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-content h1{font-size:2rem}
+  .cta-buttons{flex-direction:column}
+  .cta-buttons .btn{justify-content:center}
+  .filter-btn{padding:.55rem 1rem;font-size:.82rem}
+  .hero-badge{font-size:.75rem;padding:.35rem .85rem}
+  .footer-col p{flex-wrap:wrap}
+  .stat-item{padding:1rem .5rem}
+  .course-action-row{flex-direction:column}
+}
+@media(hover:none){
+  .course-card:active{transform:scale(0.98);box-shadow:0 8px 25px rgba(0,0,0,0.3)}
+  .btn:active{transform:scale(0.97)}
+  .filter-btn:active{transform:scale(0.96)}
+}
+*:focus-visible{outline:2px solid var(--clr-accent);outline-offset:3px;border-radius:4px}
+  </style>
+</head>
+<body>
+
+<!-- ── YouTube Modal ── -->
+<div class="yt-overlay" id="ytOverlay" role="dialog" aria-modal="true" aria-label="Course Preview">
+  <div class="yt-box">
+    <div class="yt-head">
+      <span class="yt-head-title" id="ytTitle">Course Preview</span>
+      <button class="yt-close" id="ytClose" aria-label="Close video"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="yt-ratio">
+      <iframe id="ytFrame" src="" allowfullscreen allow="autoplay; encrypted-media" title="Course Preview Video"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ── All Courses Modal ── -->
+<div class="ac-overlay" id="acOverlay" role="dialog" aria-modal="true" aria-label="All Courses">
+  <div class="ac-box">
+    <div class="ac-head">
+      <h2>All Courses</h2>
+      <button class="ac-close" id="acClose" aria-label="Close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="ac-grid" id="acGrid"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     QUIZ MODAL
+══════════════════════════════════════════ -->
+<div class="quiz-overlay" id="quizOverlay" role="dialog" aria-modal="true" aria-label="Course Quiz">
+  <div class="quiz-box">
+    <div class="quiz-head">
+      <div class="quiz-head-left">
+        <h3 id="quizCourseTitle">Course Quiz</h3>
+        <span id="quizSubtitle">Test your knowledge</span>
+      </div>
+      <button class="quiz-close" id="quizClose" aria-label="Close quiz"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="quiz-progress-track"><div class="quiz-progress-bar" id="quizProgressBar"></div></div>
+    <div id="quizContent"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     NAME INPUT MODAL
+══════════════════════════════════════════ -->
+<div class="name-overlay" id="nameOverlay" role="dialog" aria-modal="true" aria-label="Enter your name">
+  <div class="name-box">
+    <h3>Your Certificate Name</h3>
+    <p>Enter your full name as it should appear on the certificate.</p>
+    <input class="name-input" type="text" id="studentNameInput" placeholder="e.g. John Smith" maxlength="60" />
+    <button class="quiz-btn quiz-btn-primary" style="width:100%;justify-content:center" id="nameConfirmBtn">
+      <i class="fas fa-certificate"></i> Generate Certificate
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     CERTIFICATE MODAL
+══════════════════════════════════════════ -->
+<div class="cert-overlay" id="certOverlay" role="dialog" aria-modal="true" aria-label="Your Certificate">
+  <div class="cert-box">
+    <div class="cert-modal-head">
+      <span>Certificate of Completion</span>
+      <button class="cert-close" id="certClose" aria-label="Close certificate"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="certCanvas">
+      <div class="cert-border-outer">
+        <div class="cert-corner tl"></div><div class="cert-corner tr"></div>
+        <div class="cert-corner bl"></div><div class="cert-corner br"></div>
+        <div class="cert-border-inner">
+          <div class="cert-logo">Learn<span>Hub</span></div>
+          <div class="cert-title">Certificate of Completion</div>
+          <div class="cert-headline">This certifies that</div>
+          <div class="cert-name-line" id="certStudentName">—</div>
+          <div class="cert-divider"></div>
+          <div class="cert-course-label">has successfully completed</div>
+          <div class="cert-course-name" id="certCourseName">—</div>
+          <div class="cert-meta-row">
+            <div class="cert-meta-item">
+              <span class="label">Date Issued</span>
+              <span class="value" id="certDate">—</span>
+            </div>
+            <div class="cert-meta-item">
+              <span class="label">Certificate ID</span>
+              <span class="value" id="certId">—</span>
+            </div>
+            <div class="cert-meta-item">
+              <span class="label">Instructor</span>
+              <span class="value" id="certInstructor">—</span>
+            </div>
+          </div>
+          <div class="cert-score-badge" id="certScoreBadge"><i class="fas fa-star"></i> <span id="certScoreText">Score: 100%</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="cert-actions">
+      <button class="cert-action-btn cert-dl-btn" id="certPrintBtn"><i class="fas fa-download"></i> Save / Print</button>
+      <button class="cert-action-btn cert-share-btn" id="certShareBtn"><i class="fas fa-share-alt"></i> Share</button>
+      <button class="cert-action-btn cert-share-btn" id="certCloseBtn2"><i class="fas fa-check"></i> Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     LOGIN MODAL  ← NEW
+══════════════════════════════════════════ -->
+<div class="login-overlay" id="loginOverlay" role="dialog" aria-modal="true" aria-label="Login or Sign Up">
+  <div class="login-box-wrap" style="width:min(460px,96vw);position:relative">
+    <button class="login-close" id="loginClose" aria-label="Close login"><i class="fas fa-times"></i></button>
+    <div class="login-box">
+      <div class="login-top">
+        <div class="login-logo">Learn<span>Hub</span></div>
+        <div class="login-tabs">
+          <button class="login-tab active" id="tabLogin">Login</button>
+          <button class="login-tab" id="tabSignup">Sign Up</button>
+        </div>
+      </div>
+      <div class="login-body">
+        <div class="login-error" id="loginError"></div>
+        <div class="login-success" id="loginSuccess"></div>
+
+        <!-- LOGIN FORM -->
+        <div id="loginForm">
+          <div class="login-field">
+            <label>Email Address</label>
+            <input class="login-input" type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email"/>
+          </div>
+          <div class="login-field">
+            <label>Password</label>
+            <div class="login-input-wrap">
+              <input class="login-input" type="password" id="loginPassword" placeholder="Your password" autocomplete="current-password"/>
+              <span class="login-eye" id="loginEye"><i class="fas fa-eye"></i></span>
+            </div>
+            <span class="login-forgot" id="forgotPass">Forgot password?</span>
+          </div>
+          <button class="login-submit" id="loginSubmit"><i class="fas fa-sign-in-alt"></i> Login</button>
+          <div class="login-divider">or continue with</div>
+          <div class="login-social">
+            <button class="login-social-btn" id="googleLogin"><i class="fab fa-google"></i> Google</button>
+            <button class="login-social-btn" id="githubLogin"><i class="fab fa-github"></i> GitHub</button>
+          </div>
+        </div>
+
+        <!-- SIGNUP FORM -->
+        <div id="signupForm" style="display:none">
+          <div class="login-field">
+            <label>Full Name</label>
+            <input class="login-input" type="text" id="signupName" placeholder="Your full name" autocomplete="name"/>
+          </div>
+          <div class="login-field">
+            <label>Email Address</label>
+            <input class="login-input" type="email" id="signupEmail" placeholder="you@example.com" autocomplete="email"/>
+          </div>
+          <div class="login-field">
+            <label>Password</label>
+            <div class="login-input-wrap">
+              <input class="login-input" type="password" id="signupPassword" placeholder="Min 6 characters" autocomplete="new-password"/>
+              <span class="login-eye" id="signupEye"><i class="fas fa-eye"></i></span>
+            </div>
+          </div>
+          <button class="login-submit" id="signupSubmit"><i class="fas fa-user-plus"></i> Create Account</button>
+          <div class="login-divider">or continue with</div>
+          <div class="login-social">
+            <button class="login-social-btn" id="googleSignup"><i class="fab fa-google"></i> Google</button>
+            <button class="login-social-btn" id="githubSignup"><i class="fab fa-github"></i> GitHub</button>
+          </div>
+          <p class="login-terms">By signing up you agree to our <a href="#">Terms</a> &amp; <a href="#">Privacy Policy</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── HEADER ── -->
+<header class="header" id="header">
+  <nav class="nav-container">
+    <a href="#home" class="logo">Learn<span>Hub</span></a>
+    <ul class="nav-menu" id="navMenu" role="menubar">
+      <li role="none"><a href="#home" role="menuitem">Home</a></li>
+      <li class="has-dropdown" role="none">
+        <a href="#courses" role="menuitem">Courses <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
+        <ul class="dropdown" role="menu">
+          <li role="none"><a href="#" role="menuitem" data-yt="G3e-cpL7ofc" data-ytitle="Web Development"><i class="fas fa-code" aria-hidden="true"></i> Web Development</a></li>
+          <li role="none"><a href="#" role="menuitem" data-yt="JMUxmLyrhSk" data-ytitle="Artificial Intelligence"><i class="fas fa-brain" aria-hidden="true"></i> Artificial Intelligence</a></li>
+          <li role="none"><a href="#" role="menuitem" data-yt="nU-IIXBWlS4" data-ytitle="Digital Marketing"><i class="fas fa-chart-line" aria-hidden="true"></i> Digital Marketing</a></li>
+          <li role="none"><a href="#" role="menuitem" data-yt="hnCmSXCZGoA" data-ytitle="Bootstrap"><i class="fas fa-layer-group" aria-hidden="true"></i> Bootstrap</a></li>
+        </ul>
+      </li>
+      <li role="none"><a href="#features" role="menuitem">About</a></li>
+      <li role="none"><a href="#contact" role="menuitem">Contact</a></li>
+      <li role="none"><a href="#" class="nav-login" id="navLogin" role="menuitem">Login</a></li>
+      <li role="none"><a href="#" class="nav-cta" id="navGetStarted" role="menuitem">Get Started</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-bolt" aria-hidden="true"></i> Trusted by 50,000+ learners worldwide</div>
+      <h1>Master New Skills with <em>Expert-Led</em> Courses</h1>
+      <p>Unlock your potential with structured, career-focused learning. Study at your own pace — wherever you are.</p>
+      <div class="cta-buttons">
+        <a href="#courses" class="btn btn-primary"><i class="fas fa-compass" aria-hidden="true"></i> Explore Courses</a>
+        <a href="#" class="btn btn-outline" data-yt="dQw4w9WgXcQ" data-ytitle="LearnHub Demo"><i class="fas fa-play-circle" aria-hidden="true"></i> Watch Demo</a>
+      </div>
+      <div class="hero-social-proof">
+        <div class="avatars" aria-label="Student avatars">
+          <div class="avatar-placeholder a1">JK</div>
+          <div class="avatar-placeholder a2">SM</div>
+          <div class="avatar-placeholder a3">AR</div>
+          <div class="avatar-placeholder a4">TN</div>
+        </div>
+        <p><strong>4.9 ★</strong> from 12,000+ reviews</p>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-card floating">
+        <div class="hcard-top">
+          <div class="hcard-icon"><i class="fas fa-laptop-code"></i></div>
+          <div><p class="hcard-label">Currently Learning</p><p class="hcard-title">Web Development</p></div>
+        </div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" style="--w:72%"></div></div>
+        <p class="hcard-progress">72% complete</p>
+      </div>
+      <div class="hero-card floating-slow hero-card-sm"><i class="fas fa-certificate"></i><p>Certificate Earned!</p></div>
+      <div class="hero-card floating hero-card-xs"><i class="fas fa-users"></i><p>+120 joined today</p></div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint" aria-hidden="true">
+    <span>Scroll to explore</span>
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<section class="stats reveal" id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item"><span class="stat-number" data-target="50000">0</span><span class="stat-suffix">+</span><p>Students Enrolled</p></div>
+      <div class="stat-item"><span class="stat-number" data-target="2500">0</span><span class="stat-suffix">+</span><p>Courses Available</p></div>
+      <div class="stat-item"><span class="stat-number" data-target="4.8">0</span><span class="stat-suffix">★</span><p>Average Rating</p></div>
+      <div class="stat-item"><span class="stat-number" data-target="98">0</span><span class="stat-suffix">%</span><p>Success Rate</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Feature -->
+<section class="features reveal" id="features">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Why LearnHub</span>
+      <h2>Everything You Need to Succeed</h2>
+      <p>Powerful tools and a supportive community built around your growth.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal-child"><div class="feature-icon"><i class="fas fa-video" aria-hidden="true"></i></div><h3>HD Video Lessons</h3><p>Studio-quality video content with lifetime access and offline downloads.</p></div>
+      <div class="feature-card reveal-child"><div class="feature-icon"><i class="fas fa-certificate" aria-hidden="true"></i></div><h3>Industry Certificates</h3><p>Earn recognised certificates upon course completion to boost your career.</p></div>
+      <div class="feature-card reveal-child"><div class="feature-icon"><i class="fas fa-mobile-alt" aria-hidden="true"></i></div><h3>Learn Anywhere</h3><p>Fully responsive on any device — phone, tablet, or desktop.</p></div>
+      <div class="feature-card reveal-child"><div class="feature-icon"><i class="fas fa-users" aria-hidden="true"></i></div><h3>Global Community</h3><p>Join 50,000+ learners, share progress, and grow together.</p></div>
+      <div class="feature-card reveal-child"><div class="feature-icon"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i></div><h3>Expert Instructors</h3><p>Learn directly from industry professionals with real-world experience.</p></div>
+      <div class="feature-card reveal-child"><div class="feature-icon"><i class="fas fa-infinity" aria-hidden="true"></i></div><h3>Lifetime Access</h3><p>Pay once, learn forever. Your courses never expire.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COURSES ── -->
+<section class="courses-section reveal" id="courses">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Top Picks</span>
+      <h2>Explore Our Courses</h2>
+      <p>Hands-on, project-based learning across the most in-demand fields.</p>
+    </div>
+    <div class="courses-filters" role="group" aria-label="Course filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="dev">Development</button>
+      <button class="filter-btn" data-filter="ai">AI &amp; Data</button>
+      <button class="filter-btn" data-filter="marketing">Marketing</button>
+    </div>
+    <div class="courses-grid" id="coursesGrid">
+
+      <!-- Course 1: Web Dev -->
+      <article class="course-card reveal-child" data-cat="dev" data-course="Web Development Bootcamp" data-yt="G3e-cpL7ofc" data-ytitle="Web Development" data-instructor="James Roberts" tabindex="0" role="button" aria-label="Web Development Bootcamp">
+        <div class="course-image">
+          <div class="course-img-placeholder theme-dev"><i class="fas fa-laptop-code" aria-hidden="true"></i></div>
+          <div class="course-badge">Bestseller</div>
+          <div class="course-overlay" aria-hidden="true"><i class="fas fa-play-circle"></i> Watch Preview</div>
+        </div>
+        <div class="course-body">
+          <div class="course-instructor">
+            <div class="course-instructor-avatar" style="background:linear-gradient(135deg,#4f8ef7,#7c5cfc)">JR</div>
+            <span class="course-instructor-name">by <strong>James Roberts</strong></span>
+            <span class="course-students" style="margin-left:auto"><i class="fas fa-users" aria-hidden="true"></i> 2.1k</span>
+          </div>
+          <div id="badge-Web Development Bootcamp"></div>
+          <div class="course-tags"><span>HTML/CSS</span><span>JavaScript</span><span>React</span></div>
+          <h3>Web Development Bootcamp</h3>
+          <p>Master HTML, CSS, JavaScript and React through real-world projects and a final portfolio piece.</p>
+          <div class="course-meta">
+            <div class="course-rating"><i class="fas fa-star" aria-hidden="true"></i> 4.9 <span>(2.1k)</span></div>
+            <div class="course-price">$99</div>
+          </div>
+          <div class="course-footer">
+            <span><i class="fas fa-clock" aria-hidden="true"></i> 42 hours</span>
+            <span><i class="fas fa-layer-group" aria-hidden="true"></i> Beginner</span>
+            <span><i class="fas fa-certificate" aria-hidden="true"></i> Certificate</span>
+          </div>
+          <div class="course-action-row">
+            <button class="course-quiz-btn" onclick="event.stopPropagation();openQuiz('Web Development Bootcamp')"><i class="fas fa-tasks"></i> Take Quiz</button>
+            <button class="course-cert-btn locked" id="certbtn-Web Development Bootcamp" onclick="event.stopPropagation();requestCertificate('Web Development Bootcamp','James Roberts')"><i class="fas fa-certificate"></i></button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Course 2: AI -->
+      <article class="course-card reveal-child" data-cat="ai" data-course="Artificial Intelligence Fundamentals" data-yt="JMUxmLyrhSk" data-ytitle="Artificial Intelligence Fundamentals" data-instructor="Sarah Ahmed" tabindex="0" role="button" aria-label="Artificial Intelligence Fundamentals">
+        <div class="course-image">
+          <div class="course-img-placeholder theme-ai"><i class="fas fa-brain" aria-hidden="true"></i></div>
+          <div class="course-badge new">New</div>
+          <div class="course-overlay" aria-hidden="true"><i class="fas fa-play-circle"></i> Watch Preview</div>
+        </div>
+        <div class="course-body">
+          <div class="course-instructor">
+            <div class="course-instructor-avatar" style="background:linear-gradient(135deg,#06d6a0,#4f8ef7)">SA</div>
+            <span class="course-instructor-name">by <strong>Sarah Ahmed</strong></span>
+            <span class="course-students" style="margin-left:auto"><i class="fas fa-users" aria-hidden="true"></i> 1.4k</span>
+          </div>
+          <div id="badge-Artificial Intelligence Fundamentals"></div>
+          <div class="course-tags"><span>Python</span><span>Machine Learning</span><span>Neural Nets</span></div>
+          <h3>Artificial Intelligence Fundamentals</h3>
+          <p>From neural networks to practical AI deployment — no PhD required. Build real AI projects.</p>
+          <div class="course-meta">
+            <div class="course-rating"><i class="fas fa-star" aria-hidden="true"></i> 4.8 <span>(1.4k)</span></div>
+            <div class="course-price">$129</div>
+          </div>
+          <div class="course-footer">
+            <span><i class="fas fa-clock" aria-hidden="true"></i> 55 hours</span>
+            <span><i class="fas fa-layer-group" aria-hidden="true"></i> Intermediate</span>
+            <span><i class="fas fa-certificate" aria-hidden="true"></i> Certificate</span>
+          </div>
+          <div class="course-action-row">
+            <button class="course-quiz-btn" onclick="event.stopPropagation();openQuiz('Artificial Intelligence Fundamentals')"><i class="fas fa-tasks"></i> Take Quiz</button>
+            <button class="course-cert-btn locked" id="certbtn-Artificial Intelligence Fundamentals" onclick="event.stopPropagation();requestCertificate('Artificial Intelligence Fundamentals','Sarah Ahmed')"><i class="fas fa-certificate"></i></button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Course 3: Marketing -->
+      <article class="course-card reveal-child" data-cat="marketing" data-course="Digital Marketing Mastery" data-yt="nU-IIXBWlS4" data-ytitle="Digital Marketing Mastery" data-instructor="Maya Patel" tabindex="0" role="button" aria-label="Digital Marketing Mastery">
+        <div class="course-image">
+          <div class="course-img-placeholder theme-mkt"><i class="fas fa-chart-line" aria-hidden="true"></i></div>
+          <div class="course-overlay" aria-hidden="true"><i class="fas fa-play-circle"></i> Watch Preview</div>
+        </div>
+        <div class="course-body">
+          <div class="course-instructor">
+            <div class="course-instructor-avatar" style="background:linear-gradient(135deg,#fbbf24,#ef4444)">MP</div>
+            <span class="course-instructor-name">by <strong>Maya Patel</strong></span>
+            <span class="course-students" style="margin-left:auto"><i class="fas fa-users" aria-hidden="true"></i> 980</span>
+          </div>
+          <div id="badge-Digital Marketing Mastery"></div>
+          <div class="course-tags"><span>SEO</span><span>Ads</span><span>Analytics</span></div>
+          <h3>Digital Marketing Mastery</h3>
+          <p>Grow any business online with proven strategies across every channel — SEO, PPC and social.</p>
+          <div class="course-meta">
+            <div class="course-rating"><i class="fas fa-star" aria-hidden="true"></i> 4.7 <span>(980)</span></div>
+            <div class="course-price">$89</div>
+          </div>
+          <div class="course-footer">
+            <span><i class="fas fa-clock" aria-hidden="true"></i> 30 hours</span>
+            <span><i class="fas fa-layer-group" aria-hidden="true"></i> All Levels</span>
+            <span><i class="fas fa-certificate" aria-hidden="true"></i> Certificate</span>
+          </div>
+          <div class="course-action-row">
+            <button class="course-quiz-btn" onclick="event.stopPropagation();openQuiz('Digital Marketing Mastery')"><i class="fas fa-tasks"></i> Take Quiz</button>
+            <button class="course-cert-btn locked" id="certbtn-Digital Marketing Mastery" onclick="event.stopPropagation();requestCertificate('Digital Marketing Mastery','Maya Patel')"><i class="fas fa-certificate"></i></button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+    <div class="courses-cta">
+      <button class="btn btn-primary" id="viewAllBtn">View All Courses <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA BAND ── -->
+<section class="cta-band reveal" id="cta">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="cta-text">
+        <h2>Ready to Transform Your Career?</h2>
+        <p>Join thousands of students who've already made the leap. First 7 days free.</p>
+      </div>
+      <div class="cta-actions">
+        <button class="btn btn-white" id="ctaStartFree">Start Learning Free</button>
+        <a href="#courses" class="btn btn-ghost">Browse Courses</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo footer-logo">Learn<span>Hub</span></a>
+        <p>Your gateway to professional development and lifelong learning.</p>
+        <div class="social-links">
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a href="#courses">Courses</a>
+        <a href="#features">Features</a>
+        <a href="#" id="footerLogin">Login</a>
+        <a href="#" id="footerPricing">Pricing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#features">About Us</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#" id="footerBlog">Blog</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p><i class="fas fa-envelope" aria-hidden="true"></i> hello@learnhub.com</p>
+        <p><i class="fas fa-phone" aria-hidden="true"></i> +1 (555) 123-4567</p>
+        <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> San Francisco, CA</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 LearnHub. All rights reserved.</p>
+      <p>Designed with <i class="fas fa-heart" aria-hidden="true"></i> for learners everywhere.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ══════════════════════════════════════════
+     QUIZ DATA — 8 questions per course
+     Pass threshold: 70% (6/8 correct)
+  ══════════════════════════════════════════ */
+  var QUIZ_DATA = {
+    'Web Development Bootcamp': {
+      questions: [
+        { q:'Which HTML tag is used to create a hyperlink?', options:['<link>','<a>','<href>','<url>'], correct:1, explain:'The <a> (anchor) tag creates hyperlinks using the href attribute.' },
+        { q:'What does CSS stand for?', options:['Creative Style Sheets','Cascading Style Sheets','Computer Style Syntax','Colorful Styling System'], correct:1, explain:'CSS stands for Cascading Style Sheets, used to style HTML documents.' },
+        { q:'Which JavaScript method is used to select an element by its ID?', options:['querySelector()','getElement()','getElementById()','selectById()'], correct:2, explain:'document.getElementById() selects a single element by its unique ID.' },
+        { q:'What is the correct way to declare a variable in modern JavaScript?', options:['variable x = 5','var x = 5 only','let or const','dim x = 5'], correct:2, explain:'Modern JS uses let (block-scoped, reassignable) and const (block-scoped, constant).' },
+        { q:'In React, what is a "component"?', options:['A CSS file','A reusable piece of UI','A database table','A JavaScript loop'], correct:1, explain:'React components are reusable, self-contained pieces of UI that can accept props and manage state.' },
+        { q:'Which CSS property controls the space between elements?', options:['spacing','gap / margin','padding-between','indent'], correct:1, explain:'margin creates space outside an element; gap works in flex/grid containers.' },
+        { q:'What does the DOM stand for?', options:['Document Object Model','Data Object Method','Display Output Mode','Dynamic Object Manager'], correct:0, explain:'The DOM (Document Object Model) is the browser\'s tree representation of an HTML page.' },
+        { q:'Which HTTP method is used to send data to a server to create a resource?', options:['GET','DELETE','PUT','POST'], correct:3, explain:'POST sends data to create a new resource. GET retrieves data, PUT updates, DELETE removes.' }
+      ]
+    },
+    'Artificial Intelligence Fundamentals': {
+      questions: [
+        { q:'What is the main goal of supervised learning?', options:['Cluster unlabelled data','Learn from labelled input-output pairs','Generate new data','Reward an agent for actions'], correct:1, explain:'Supervised learning trains models on labelled examples to predict outputs for new inputs.' },
+        { q:'Which Python library is most commonly used for numerical computing in AI?', options:['Flask','Django','NumPy','BeautifulSoup'], correct:2, explain:'NumPy provides fast multi-dimensional arrays and math operations fundamental to ML.' },
+        { q:'What does a neural network\'s "activation function" do?', options:['Loads the training data','Introduces non-linearity','Saves the model weights','Splits the dataset'], correct:1, explain:'Activation functions add non-linearity, allowing networks to learn complex patterns.' },
+        { q:'What is overfitting in machine learning?', options:['Model is too simple','Model performs well on all data','Model memorises training data but fails on new data','Model trains too slowly'], correct:2, explain:'Overfitting means the model learns noise/details in training data and generalises poorly.' },
+        { q:'Which technique randomly drops neurons during training to reduce overfitting?', options:['Batch normalisation','Dropout','Weight decay','Data augmentation'], correct:1, explain:'Dropout randomly disables neurons during training, forcing the network to learn redundant representations.' },
+        { q:'What does "backpropagation" compute in neural networks?', options:['Forward predictions','Gradients of the loss w.r.t. weights','The learning rate','The number of epochs'], correct:1, explain:'Backprop calculates gradients using the chain rule so weights can be updated via gradient descent.' },
+        { q:'Which of the following is an example of unsupervised learning?', options:['Spam detection','Image classification','K-means clustering','Sentiment analysis'], correct:2, explain:'K-means groups unlabelled data into clusters without predefined labels.' },
+        { q:'What does "epoch" mean in model training?', options:['A single forward pass','One complete pass through the training dataset','A batch of 32 samples','A single weight update'], correct:1, explain:'One epoch = the model has seen every training example once.' }
+      ]
+    },
+    'Digital Marketing Mastery': {
+      questions: [
+        { q:'What does SEO stand for?', options:['Social Engagement Optimisation','Search Engine Optimisation','Site Engagement Overview','Sponsored External Outreach'], correct:1, explain:'SEO (Search Engine Optimisation) improves a site\'s visibility in organic search results.' },
+        { q:'Which metric measures the percentage of visitors who leave after viewing only one page?', options:['Click-through rate','Conversion rate','Bounce rate','Impression share'], correct:2, explain:'Bounce rate is the % of sessions where the user left without interacting further.' },
+        { q:'What is A/B testing in digital marketing?', options:['Testing on mobile vs desktop','Comparing two versions of a page to see which performs better','Testing ads in two countries','Alternating budgets between channels'], correct:1, explain:'A/B testing shows two variants to different users and measures which achieves better outcomes.' },
+        { q:'What does CTR stand for?', options:['Cost to Revenue','Click-Through Rate','Channel Traffic Report','Customer Targeting Ratio'], correct:1, explain:'CTR = (Clicks ÷ Impressions) × 100. It measures how often people click your ad/link.' },
+        { q:'Which platform is best known for pay-per-click search advertising?', options:['Instagram','TikTok','Google Ads','LinkedIn'], correct:2, explain:'Google Ads dominates PPC search advertising, showing ads to people actively searching for related terms.' },
+        { q:'What is a "conversion" in digital marketing?', options:['Changing your target audience','A desired action completed by a user (purchase, sign-up, etc.)','Switching ad platforms','Converting images to another format'], correct:1, explain:'A conversion is when a visitor completes a goal — buying, subscribing, filling a form, etc.' },
+        { q:'Which of these is an example of owned media?', options:['A newspaper ad','A Google Display ad','Your company blog','An influencer post'], correct:2, explain:'Owned media is content you control — your website, blog, email list, social profiles.' },
+        { q:'What does ROAS stand for?', options:['Return on Ad Spend','Rate of Audience Segments','Reach of Ad Sets','Revenue over All Sources'], correct:0, explain:'ROAS = Revenue generated ÷ Ad spend. It tells you how much revenue each ad dollar produces.' }
+      ]
+    },
+    'Bootstrap UI Design': {
+      questions: [
+        { q:'Which class makes a Bootstrap container fill the full width of the viewport?', options:['container','container-fluid','container-xl','container-full'], correct:1, explain:'container-fluid creates a full-width container that spans the entire viewport width.' },
+        { q:'How many columns does Bootstrap\'s grid system use by default?', options:['10','12','16','24'], correct:1, explain:'Bootstrap uses a 12-column grid, making it easy to divide layouts into halves, thirds, quarters, etc.' },
+        { q:'Which Bootstrap class adds a rounded pill shape to a button?', options:['btn-round','rounded-pill','btn-pill','btn-circle'], correct:1, explain:'rounded-pill applied to a button gives it fully rounded (pill-shaped) corners.' },
+        { q:'What does the Bootstrap class "d-flex" do?', options:['Adds display:block','Hides the element','Adds display:flex','Adds display:grid'], correct:2, explain:'d-flex sets display:flex on the element, enabling flexbox layout.' },
+        { q:'Which class makes a Bootstrap image responsive?', options:['img-fluid','img-responsive','responsive-img','img-auto'], correct:0, explain:'img-fluid sets max-width:100% and height:auto, making images scale with their parent.' },
+        { q:'Which Bootstrap utility class centres text?', options:['text-middle','text-align-center','text-center','align-text-center'], correct:2, explain:'text-center applies text-align:center to align text in the center.' },
+        { q:'What is the correct breakpoint prefix for "large" screens in Bootstrap 5?', options:['md','lg','xl','sm'], correct:1, explain:'lg is the large breakpoint (≥992px). Breakpoints are: sm, md, lg, xl, xxl.' },
+        { q:'Which class collapses Bootstrap navbar items on small screens?', options:['navbar-expand','navbar-collapse','navbar-toggle','navbar-shrink'], correct:0, explain:'navbar-expand-{breakpoint} (e.g. navbar-expand-lg) collapses the nav below the specified breakpoint.' }
+      ]
+    },
+    'Python for Beginners': {
+      questions: [
+        { q:'Which keyword is used to define a function in Python?', options:['function','fun','def','func'], correct:2, explain:'def is the keyword used to define functions in Python, e.g. def my_function():' },
+        { q:'What is the output of: print(type(3.14))?', options:["<class 'int'>","<class 'float'>","<class 'str'>","<class 'double'>"], correct:1, explain:'3.14 is a floating-point number, so type() returns <class \'float\'>.' },
+        { q:'Which of these is a valid Python list?', options:['(1, 2, 3)','[1, 2, 3]','{1, 2, 3}','<1, 2, 3>'], correct:1, explain:'Square brackets [] define a list in Python. () is a tuple, {} is a set or dict.' },
+        { q:'How do you start a comment in Python?', options:['//','/*','#','--'], correct:2, explain:'Python uses # for single-line comments.' },
+        { q:'What does the "len()" function do?', options:['Returns the last element','Converts to integer','Returns the number of items in an object','Sorts the list'], correct:2, explain:'len() returns the number of items (length) of an object like a list, string, or dict.' },
+        { q:'Which loop is used to iterate over a sequence in Python?', options:['foreach','loop','for','repeat'], correct:2, explain:'for loops iterate over sequences: for item in list:' },
+        { q:'What is the correct way to open a file for reading in Python?', options:["open('file.txt','w')","open('file.txt','r')","read('file.txt')","file.open('r')"], correct:1, explain:"open('file.txt', 'r') opens a file in read mode. 'w' writes, 'a' appends." },
+        { q:'What does "pip" stand for in Python?', options:['Python Install Package','Pip Installs Packages','Python Index Package','Package Install Python'], correct:1, explain:'pip stands for "Pip Installs Packages" — it\'s Python\'s package manager.' }
+      ]
+    },
+    'Data Science with Python': {
+      questions: [
+        { q:'Which Pandas function reads a CSV file into a DataFrame?', options:['pd.read_excel()','pd.load_csv()','pd.read_csv()','pd.import_csv()'], correct:2, explain:'pd.read_csv("file.csv") reads a comma-separated values file into a DataFrame.' },
+        { q:'What does "df.head()" return in Pandas?', options:['The last 5 rows','The column names','The first 5 rows','Summary statistics'], correct:2, explain:'df.head() returns the first 5 rows by default. You can pass a number: df.head(10).' },
+        { q:'Which library is primarily used for data visualisation in Python?', options:['NumPy','SciPy','Matplotlib','Requests'], correct:2, explain:'Matplotlib is the foundational plotting library. Seaborn and Plotly build on top of it.' },
+        { q:'What does "df.dropna()" do?', options:['Drops duplicate rows','Drops rows with missing values','Fills missing values with 0','Resets the index'], correct:1, explain:'dropna() removes rows (or columns) that contain NaN (missing) values.' },
+        { q:'Which Pandas method gives count, mean, std, min, max for numeric columns?', options:['df.info()','df.summary()','df.describe()','df.stats()'], correct:2, explain:'df.describe() produces descriptive statistics for all numeric columns.' },
+        { q:'What is a "Series" in Pandas?', options:['A 2D labelled data structure','A plot type','A 1D labelled array','A database table'], correct:2, explain:'A Series is a one-dimensional labelled array — essentially a single column of a DataFrame.' },
+        { q:'Which method merges two DataFrames on a common column?', options:['df.append()','pd.merge()','df.concat()','df.join_by()'], correct:1, explain:'pd.merge(df1, df2, on="column") merges DataFrames similar to a SQL JOIN.' },
+        { q:'What does "train_test_split" in scikit-learn do?', options:['Trains the model','Splits data into training and testing sets','Evaluates model accuracy','Cross-validates the model'], correct:1, explain:'train_test_split randomly divides your dataset into training and test subsets for model validation.' }
+      ]
+    },
+    'React JS Complete Guide': {
+      questions: [
+        { q:'What hook is used to manage state in a functional React component?', options:['useEffect','useRef','useState','useContext'], correct:2, explain:'useState returns a state variable and a setter function: const [count, setCount] = useState(0).' },
+        { q:'What does JSX stand for?', options:['JavaScript XML','Java Syntax Extension','JavaScript Extra','JSON XML'], correct:0, explain:'JSX (JavaScript XML) is a syntax extension that lets you write HTML-like code inside JavaScript.' },
+        { q:'Which hook runs side effects after every render by default?', options:['useState','useCallback','useMemo','useEffect'], correct:3, explain:'useEffect runs after every render unless you provide a dependency array.' },
+        { q:'How do you pass data from a parent to a child component in React?', options:['Using state','Using props','Using context only','Using refs'], correct:1, explain:'Props (properties) are passed from parent to child as attributes: <Child name="Alice" />' },
+        { q:'What is the virtual DOM in React?', options:['A browser API','A lightweight in-memory copy of the real DOM','A CSS framework','A database layer'], correct:1, explain:'React keeps a virtual DOM in memory and diffs it with the real DOM to make efficient updates.' },
+        { q:'Which method correctly renders a list of items in React?', options:['for loop inside return','forEach() inside return','map() inside JSX','while loop inside JSX'], correct:2, explain:'Array.map() inside JSX is the standard way to render lists in React.' },
+        { q:'What does the "key" prop do when rendering lists?', options:['Adds a CSS class','Helps React identify which items changed','Encrypts the item','Sorts the list'], correct:1, explain:'Keys help React efficiently update the DOM by uniquely identifying list elements.' },
+        { q:'Which command creates a new React app using Create React App?', options:['npm init react','npx create-react-app myapp','react new myapp','npm react create'], correct:1, explain:'npx create-react-app myapp scaffolds a new React project with all dependencies configured.' }
+      ]
+    },
+    'SEO Masterclass': {
+      questions: [
+        { q:'Which HTML tag is most important for on-page SEO title optimisation?', options:['<h2>','<meta description>','<title>','<header>'], correct:2, explain:'The <title> tag defines the page title shown in search results and browser tabs — critical for SEO.' },
+        { q:'What is "keyword density" in SEO?', options:['Number of keywords on a page','How often a keyword appears relative to total words','Number of external links','Page load speed'], correct:1, explain:'Keyword density = (keyword occurrences ÷ total words) × 100. Avoid keyword stuffing.' },
+        { q:'What does "backlink" mean in SEO?', options:['An internal link on your own page','A link from another website pointing to yours','A broken link','A paid advertisement link'], correct:1, explain:'A backlink (inbound link) is when another website links to your page — a major ranking factor.' },
+        { q:'Which of these is a Core Web Vital metric?', options:['Time to First Byte','Largest Contentful Paint','Total Blocking Lines','Server Response Rate'], correct:1, explain:'Largest Contentful Paint (LCP) is a Core Web Vital measuring how quickly the main content loads.' },
+        { q:'What is the purpose of a sitemap.xml file?', options:['To style the website','To block search engines','To help search engines discover and index your pages','To redirect users'], correct:2, explain:'A sitemap.xml lists all URLs on your site, helping search engine crawlers discover content efficiently.' },
+        { q:'What does "canonical tag" prevent in SEO?', options:['Slow page loading','Duplicate content issues','Broken links','Missing alt text'], correct:1, explain:'The canonical tag (rel="canonical") tells search engines which version of a page is the original, avoiding duplicate content penalties.' },
+        { q:'Which type of SEO focuses on factors outside your website?', options:['On-page SEO','Technical SEO','Off-page SEO','Local SEO'], correct:2, explain:'Off-page SEO covers external factors like backlinks, social signals, and brand mentions.' },
+        { q:'What is the recommended maximum length for a meta description?', options:['50 characters','100 characters','160 characters','250 characters'], correct:2, explain:'Meta descriptions should be under 160 characters to avoid being truncated in search results.' }
+      ]
+    },
+    'Machine Learning A-Z': {
+      questions: [
+        { q:'What type of ML algorithm is a decision tree?', options:['Unsupervised','Reinforcement','Supervised','Semi-supervised'], correct:2, explain:'Decision trees are supervised learning models that learn decision rules from labelled training data.' },
+        { q:'Which metric is best for evaluating a model on an imbalanced dataset?', options:['Accuracy','F1-Score','Mean Squared Error','R-squared'], correct:1, explain:'F1-Score balances precision and recall, making it more informative than accuracy on imbalanced data.' },
+        { q:'What does "gradient descent" minimise?', options:['Model complexity','Training time','A loss/cost function','Dataset size'], correct:2, explain:'Gradient descent iteratively adjusts weights to minimise the loss function by moving in the direction of steepest descent.' },
+        { q:'Which algorithm is commonly used for classification and regression?', options:['K-means','PCA','Random Forest','DBSCAN'], correct:2, explain:'Random Forest is an ensemble method used for both classification and regression tasks.' },
+        { q:'What does PCA stand for?', options:['Predictive Component Analysis','Principal Component Analysis','Partial Cluster Algorithm','Probabilistic Class Assignment'], correct:1, explain:'PCA (Principal Component Analysis) reduces dimensionality by finding the principal components of variance.' },
+        { q:'What is "regularisation" in machine learning?', options:['Normalising input data','A technique to reduce overfitting by penalising model complexity','Splitting the dataset','Choosing the learning rate'], correct:1, explain:'Regularisation (L1/L2) adds a penalty term to the loss function to discourage overly complex models.' },
+        { q:'Which library provides "fit()" and "predict()" for ML models in Python?', options:['Matplotlib','Pandas','scikit-learn','Flask'], correct:2, explain:'scikit-learn provides a consistent API with fit() to train and predict() to make predictions.' },
+        { q:'What is the "confusion matrix" used for?', options:['Visualising decision trees','Evaluating classification model performance','Computing regression error','Displaying feature importance'], correct:1, explain:'A confusion matrix shows TP, TN, FP, FN counts to evaluate classification model performance.' }
+      ]
+    }
+  };
+
+  var PASS_THRESHOLD = 0.70;
+
+  /* ══════════════════════════════════════════
+     COMPLETION STATE
+  ══════════════════════════════════════════ */
+  var completedCourses = {};
+  try { completedCourses = JSON.parse(localStorage.getItem('lh_completed')) || {}; } catch(e) { completedCourses = {}; }
+  function saveCompleted() { try { localStorage.setItem('lh_completed', JSON.stringify(completedCourses)); } catch(e){} }
+  function markCompleted(course, score) {
+    completedCourses[course] = { score: score, date: new Date().toLocaleDateString('en-US', {year:'numeric',month:'long',day:'numeric'}) };
+    saveCompleted(); refreshCourseCards();
+  }
+  function isCompleted(course) { return !!completedCourses[course]; }
+  function refreshCourseCards() {
+    document.querySelectorAll('.course-card').forEach(function(card) {
+      var course = card.dataset.course;
+      if (!course) return;
+      var badgeEl = document.getElementById('badge-' + course);
+      var certBtn = document.getElementById('certbtn-' + course);
+      if (isCompleted(course)) {
+        if (badgeEl) badgeEl.innerHTML = '<div class="completed-badge"><i class="fas fa-check-circle"></i> Completed · ' + Math.round(completedCourses[course].score * 100) + '% score</div>';
+        if (certBtn) { certBtn.classList.remove('locked'); certBtn.title = 'View Certificate'; }
+      } else {
+        if (badgeEl) badgeEl.innerHTML = '';
+        if (certBtn) { certBtn.classList.add('locked'); certBtn.title = 'Complete the quiz first'; }
+      }
+    });
+  }
+  refreshCourseCards();
+
+  /* ══════════════════════════════════════════
+     QUIZ ENGINE
+  ══════════════════════════════════════════ */
+  var quizOverlay     = document.getElementById('quizOverlay');
+  var quizContent     = document.getElementById('quizContent');
+  var quizClose       = document.getElementById('quizClose');
+  var quizProgress    = document.getElementById('quizProgressBar');
+  var quizCourseTitle = document.getElementById('quizCourseTitle');
+  var quizSubtitle    = document.getElementById('quizSubtitle');
+  var _quizCourse = '', _quizQs = [], _quizCurrent = 0, _quizAnswered = false, _quizCorrect = 0;
+
+  function openQuiz(course) {
+    var data = QUIZ_DATA[course];
+    if (!data) { showToast('Quiz aane wala hai is course ke liye!', 'info'); return; }
+    _quizCourse = course; _quizQs = shuffle(data.questions.slice());
+    _quizCurrent = 0; _quizCorrect = 0; _quizAnswered = false;
+    quizCourseTitle.textContent = course;
+    quizSubtitle.textContent = _quizQs.length + ' questions · Pass with 70%+';
+    quizOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    renderQuestion(); quizClose.focus();
+  }
+
+  function renderQuestion() {
+    if (_quizCurrent >= _quizQs.length) { renderScore(); return; }
+    _quizAnswered = false;
+    var q = _quizQs[_quizCurrent];
+    var pct = (_quizCurrent / _quizQs.length) * 100;
+    quizProgress.style.width = pct + '%';
+    var letters = ['A','B','C','D'];
+    var optHtml = q.options.map(function(opt, i) {
+      return '<button class="quiz-option" data-idx="' + i + '" aria-label="Option ' + letters[i] + ': ' + opt + '"><span class="quiz-option-marker">' + letters[i] + '</span><span>' + opt + '</span></button>';
+    }).join('');
+    quizContent.innerHTML = '<div class="quiz-body"><div class="quiz-q-number">Question ' + (_quizCurrent+1) + ' of ' + _quizQs.length + '</div><div class="quiz-question">' + q.q + '</div><div class="quiz-options">' + optHtml + '</div><div class="quiz-feedback" id="quizFeedback"></div><div class="quiz-nav"><span style="font-size:.8rem;color:var(--clr-muted)">' + _quizCorrect + ' correct so far</span><button class="quiz-btn quiz-btn-primary" id="quizNextBtn" disabled>' + (_quizCurrent + 1 < _quizQs.length ? 'Next <i class="fas fa-arrow-right"></i>' : 'See Results <i class="fas fa-chart-bar"></i>') + '</button></div></div>';
+    document.querySelectorAll('.quiz-option').forEach(function(btn) {
+      btn.addEventListener('click', function() { answerQuestion(parseInt(this.dataset.idx)); });
+    });
+    document.getElementById('quizNextBtn').addEventListener('click', function() { _quizCurrent++; renderQuestion(); });
+  }
+
+  function answerQuestion(chosen) {
+    if (_quizAnswered) return;
+    _quizAnswered = true;
+    var q = _quizQs[_quizCurrent];
+    var isCorrect = (chosen === q.correct);
+    if (isCorrect) _quizCorrect++;
+    document.querySelectorAll('.quiz-option').forEach(function(btn) {
+      btn.classList.add('locked');
+      var idx = parseInt(btn.dataset.idx);
+      if (idx === q.correct) btn.classList.add('correct');
+      else if (idx === chosen && !isCorrect) btn.classList.add('wrong');
+    });
+    var fb = document.getElementById('quizFeedback');
+    fb.className = 'quiz-feedback show ' + (isCorrect ? 'good' : 'bad');
+    fb.innerHTML = (isCorrect ? '<i class="fas fa-check-circle"></i> ' : '<i class="fas fa-times-circle"></i> ') + q.explain;
+    document.getElementById('quizNextBtn').disabled = false;
+  }
+
+  function renderScore() {
+    var total = _quizQs.length;
+    var pct = _quizCorrect / total;
+    var pctDisplay = Math.round(pct * 100);
+    var passed = pct >= PASS_THRESHOLD;
+    quizProgress.style.width = '100%';
+    var r = 48, circ = 2 * Math.PI * r;
+    var dash = circ * pct;
+    var ringColor = passed ? '#06d6a0' : '#ef4444';
+    quizContent.innerHTML = '<div class="quiz-score-screen"><div class="quiz-score-ring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="' + r + '" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="8"/><circle cx="60" cy="60" r="' + r + '" fill="none" stroke="' + ringColor + '" stroke-width="8" stroke-dasharray="' + dash.toFixed(1) + ' ' + circ.toFixed(1) + '" stroke-linecap="round"/></svg><div class="quiz-score-ring-center"><div class="quiz-score-pct" style="color:' + ringColor + '">' + pctDisplay + '%</div><div class="quiz-score-label">' + _quizCorrect + '/' + total + '</div></div></div><span class="quiz-score-stat ' + (passed ? 'pass' : 'fail') + '">' + (passed ? '<i class="fas fa-check-circle"></i> Passed!' : '<i class="fas fa-times-circle"></i> Not quite') + '</span><div class="quiz-score-title">' + (passed ? 'Congratulations! 🎉' : 'Keep Learning') + '</div><div class="quiz-score-sub">' + (passed ? 'You passed with ' + pctDisplay + '%. Your certificate is now unlocked.' : 'You scored ' + pctDisplay + '%. You need 70%+ to earn a certificate. Review the material and try again!') + '</div><div class="quiz-score-actions">' + (passed ? '<button class="quiz-btn quiz-btn-primary" id="scoreGetCert"><i class="fas fa-certificate"></i> Get Certificate</button>' : '') + '<button class="quiz-btn quiz-btn-ghost" id="scoreRetry"><i class="fas fa-redo"></i> Retake Quiz</button><button class="quiz-btn quiz-btn-ghost" id="scoreClose"><i class="fas fa-times"></i> Close</button></div></div>';
+    if (passed) {
+      markCompleted(_quizCourse, pct);
+      var scoreGetCert = document.getElementById('scoreGetCert');
+      if (scoreGetCert) {
+        scoreGetCert.addEventListener('click', function() {
+          closeQuiz();
+          var instructor = getInstructor(_quizCourse);
+          requestCertificate(_quizCourse, instructor, pctDisplay);
+        });
+      }
+    }
+    document.getElementById('scoreRetry').addEventListener('click', function() { openQuiz(_quizCourse); });
+    document.getElementById('scoreClose').addEventListener('click', closeQuiz);
+  }
+
+  function getInstructor(course) {
+    var map = {
+      'Web Development Bootcamp':'James Roberts',
+      'Artificial Intelligence Fundamentals':'Sarah Ahmed',
+      'Digital Marketing Mastery':'Maya Patel',
+      'Bootstrap UI Design':'Alex Chen',
+      'Python for Beginners':'Chris Williams',
+      'Data Science with Python':'Dr. Priya Sharma',
+      'React JS Complete Guide':'Daniel Kim',
+      'SEO Masterclass':'Emma Johnson',
+      'Machine Learning A-Z':'Prof. Liu Wei'
+    };
+    return map[course] || 'LearnHub Instructor';
+  }
+
+  function closeQuiz() {
+    quizOverlay.classList.remove('open');
+    if (!acOverlay.classList.contains('open') && !certOverlay.classList.contains('open')) document.body.style.overflow = '';
+  }
+  quizClose.addEventListener('click', closeQuiz);
+  quizOverlay.addEventListener('click', function(e) { if (e.target === quizOverlay) closeQuiz(); });
+  window.openQuiz = openQuiz;
+
+  /* ══════════════════════════════════════════
+     CERTIFICATE SYSTEM
+  ══════════════════════════════════════════ */
+  var certOverlay    = document.getElementById('certOverlay');
+  var certClose      = document.getElementById('certClose');
+  var certCloseBtn2  = document.getElementById('certCloseBtn2');
+  var nameOverlay    = document.getElementById('nameOverlay');
+  var nameInput      = document.getElementById('studentNameInput');
+  var nameConfirmBtn = document.getElementById('nameConfirmBtn');
+  var _certCourse = '', _certInstructor = '', _certScore = '';
+
+  function requestCertificate(course, instructor, score) {
+    if (!isCompleted(course)) { showToast('Complete the quiz with 70%+ to unlock this certificate.', 'warn'); return; }
+    _certCourse = course;
+    _certInstructor = instructor || getInstructor(course);
+    _certScore = score || Math.round((completedCourses[course] && completedCourses[course].score || 1) * 100);
+    var savedName = '';
+    try { savedName = localStorage.getItem('lh_student_name') || ''; } catch(e){}
+    if (savedName) { showCertificate(savedName); }
+    else { nameInput.value = ''; nameOverlay.classList.add('open'); document.body.style.overflow = 'hidden'; setTimeout(function(){ nameInput.focus(); }, 100); }
+  }
+
+  nameConfirmBtn.addEventListener('click', function() {
+    var name = nameInput.value.trim();
+    if (!name) { nameInput.style.borderColor = '#ef4444'; return; }
+    nameInput.style.borderColor = '';
+    try { localStorage.setItem('lh_student_name', name); } catch(e){}
+    nameOverlay.classList.remove('open');
+    showCertificate(name);
+  });
+  nameInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') nameConfirmBtn.click(); });
+
+  function showCertificate(studentName) {
+    var dateStr = completedCourses[_certCourse] ? completedCourses[_certCourse].date : new Date().toLocaleDateString('en-US', {year:'numeric',month:'long',day:'numeric'});
+    document.getElementById('certStudentName').textContent  = studentName;
+    document.getElementById('certCourseName').textContent   = _certCourse;
+    document.getElementById('certDate').textContent         = dateStr;
+    document.getElementById('certInstructor').textContent   = _certInstructor;
+    document.getElementById('certScoreText').textContent    = 'Score: ' + _certScore + '%';
+    document.getElementById('certId').textContent           = 'LH-' + hashStr(_certCourse + studentName).toUpperCase().slice(0,8);
+    certOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCert() {
+    certOverlay.classList.remove('open');
+    if (!quizOverlay.classList.contains('open') && !acOverlay.classList.contains('open')) document.body.style.overflow = '';
+  }
+  certClose.addEventListener('click', closeCert);
+  certCloseBtn2.addEventListener('click', closeCert);
+  certOverlay.addEventListener('click', function(e) { if (e.target === certOverlay) closeCert(); });
+  document.getElementById('certPrintBtn').addEventListener('click', function() { window.print(); });
+  document.getElementById('certShareBtn').addEventListener('click', function() {
+    var name = document.getElementById('certStudentName').textContent;
+    var text = name + ' just earned the "' + _certCourse + '" certificate on LearnHub! 🎓';
+    if (navigator.share) { navigator.share({ title: 'My LearnHub Certificate', text: text }); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(text).then(function() { showToast('Certificate text copied to clipboard!', 'success'); }); }
+  });
+  window.requestCertificate = requestCertificate;
+
+  /* ══════════════════════════════════════════
+     LOGIN MODAL  ← NEW
+  ══════════════════════════════════════════ */
+  var loginOverlay = document.getElementById('loginOverlay');
+  var loginClose   = document.getElementById('loginClose');
+  var tabLogin     = document.getElementById('tabLogin');
+  var tabSignup    = document.getElementById('tabSignup');
+  var loginForm    = document.getElementById('loginForm');
+  var signupForm   = document.getElementById('signupForm');
+  var loginError   = document.getElementById('loginError');
+  var loginSuccess = document.getElementById('loginSuccess');
+
+  function openLogin(showTab) {
+    loginError.classList.remove('show');
+    loginSuccess.classList.remove('show');
+    if (showTab === 'signup') {
+      tabLogin.classList.remove('active'); tabSignup.classList.add('active');
+      loginForm.style.display = 'none'; signupForm.style.display = 'block';
+    } else {
+      tabLogin.classList.add('active'); tabSignup.classList.remove('active');
+      loginForm.style.display = 'block'; signupForm.style.display = 'none';
+    }
+    loginOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLogin() {
+    loginOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  loginClose.addEventListener('click', closeLogin);
+  loginOverlay.addEventListener('click', function(e) { if (e.target === loginOverlay) closeLogin(); });
+
+  tabLogin.addEventListener('click', function() {
+    tabLogin.classList.add('active'); tabSignup.classList.remove('active');
+    loginForm.style.display = 'block'; signupForm.style.display = 'none';
+    loginError.classList.remove('show'); loginSuccess.classList.remove('show');
+  });
+  tabSignup.addEventListener('click', function() {
+    tabSignup.classList.add('active'); tabLogin.classList.remove('active');
+    signupForm.style.display = 'block'; loginForm.style.display = 'none';
+    loginError.classList.remove('show'); loginSuccess.classList.remove('show');
+  });
+
+  /* Password eye toggles */
+  function setupEye(eyeId, inputId) {
+    var eye = document.getElementById(eyeId);
+    var inp = document.getElementById(inputId);
+    if (!eye || !inp) return;
+    eye.addEventListener('click', function() {
+      var isPass = inp.type === 'password';
+      inp.type = isPass ? 'text' : 'password';
+      eye.innerHTML = isPass ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+    });
+  }
+  setupEye('loginEye', 'loginPassword');
+  setupEye('signupEye', 'signupPassword');
+
+  /* Login submit */
+  document.getElementById('loginSubmit').addEventListener('click', function() {
+    var email = document.getElementById('loginEmail').value.trim();
+    var pass  = document.getElementById('loginPassword').value;
+    loginError.classList.remove('show'); loginSuccess.classList.remove('show');
+    if (!email || !pass) { loginError.textContent = 'Please fill in all fields.'; loginError.classList.add('show'); return; }
+    if (!isValidEmail(email)) { loginError.textContent = 'Please enter a valid email address.'; loginError.classList.add('show'); return; }
+    /* Simulate login */
+    var stored = getUser(email);
+    if (!stored) { loginError.textContent = 'No account found with this email. Please sign up.'; loginError.classList.add('show'); return; }
+    if (stored.password !== pass) { loginError.textContent = 'Incorrect password. Please try again.'; loginError.classList.add('show'); return; }
+    loginSuccess.textContent = 'Welcome back, ' + stored.name + '! Redirecting…';
+    loginSuccess.classList.add('show');
+    setTimeout(closeLogin, 1800);
+  });
+
+  /* Signup submit */
+  document.getElementById('signupSubmit').addEventListener('click', function() {
+    var name  = document.getElementById('signupName').value.trim();
+    var email = document.getElementById('signupEmail').value.trim();
+    var pass  = document.getElementById('signupPassword').value;
+    loginError.classList.remove('show'); loginSuccess.classList.remove('show');
+    if (!name || !email || !pass) { loginError.textContent = 'Please fill in all fields.'; loginError.classList.add('show'); return; }
+    if (!isValidEmail(email)) { loginError.textContent = 'Please enter a valid email address.'; loginError.classList.add('show'); return; }
+    if (pass.length < 6) { loginError.textContent = 'Password must be at least 6 characters.'; loginError.classList.add('show'); return; }
+    if (getUser(email)) { loginError.textContent = 'An account already exists with this email. Please login.'; loginError.classList.add('show'); return; }
+    saveUser(email, { name: name, password: pass });
+    try { localStorage.setItem('lh_student_name', name); } catch(e){}
+    loginSuccess.textContent = 'Account created! Welcome to LearnHub, ' + name + ' 🎉';
+    loginSuccess.classList.add('show');
+    setTimeout(closeLogin, 2000);
+  });
+
+  /* Social buttons */
+  ['googleLogin','githubLogin','googleSignup','githubSignup'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('click', function() {
+      var provider = id.includes('google') ? 'Google' : 'GitHub';
+      showToast(provider + ' login coming soon!', 'info');
+    });
+  });
+
+  /* Forgot password */
+  document.getElementById('forgotPass').addEventListener('click', function() {
+    var email = document.getElementById('loginEmail').value.trim();
+    if (!email) { showToast('Enter your email first, then click Forgot Password.', 'warn'); return; }
+    showToast('Password reset link sent to ' + email, 'success');
+  });
+
+  /* Simple user store */
+  function saveUser(email, data) {
+    try {
+      var users = JSON.parse(localStorage.getItem('lh_users') || '{}');
+      users[email.toLowerCase()] = data;
+      localStorage.setItem('lh_users', JSON.stringify(users));
+    } catch(e){}
+  }
+  function getUser(email) {
+    try {
+      var users = JSON.parse(localStorage.getItem('lh_users') || '{}');
+      return users[email.toLowerCase()] || null;
+    } catch(e){ return null; }
+  }
+  function isValidEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+
+  /* Hook up Login triggers */
+  document.getElementById('navLogin').addEventListener('click', function(e){ e.preventDefault(); openLogin('login'); });
+  document.getElementById('footerLogin').addEventListener('click', function(e){ e.preventDefault(); openLogin('login'); });
+  /* Get Started → signup */
+  document.getElementById('navGetStarted').addEventListener('click', function(e){ e.preventDefault(); openLogin('signup'); openAllCourses(); });
+
+  /* ══════════════════════════════════════════
+     UTILITIES
+  ══════════════════════════════════════════ */
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+  function hashStr(str) {
+    var h = 0;
+    for (var i = 0; i < str.length; i++) { h = (Math.imul(31, h) + str.charCodeAt(i)) | 0; }
+    return Math.abs(h).toString(16);
+  }
+  function showToast(msg, type) {
+    var t = document.createElement('div');
+    t.textContent = msg;
+    var bg = type === 'success' ? 'rgba(6,214,160,0.15)' : type === 'warn' ? 'rgba(251,191,36,0.15)' : 'rgba(79,142,247,0.15)';
+    var border = type === 'success' ? 'rgba(6,214,160,0.4)' : type === 'warn' ? 'rgba(251,191,36,0.4)' : 'rgba(79,142,247,0.4)';
+    t.style.cssText = 'position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:' + bg + ';border:1px solid ' + border + ';color:var(--clr-text);font-family:var(--font-body);padding:.75rem 1.5rem;border-radius:50px;font-size:.875rem;z-index:20000;animation:fadeUp .3s ease-out;backdrop-filter:blur(12px);white-space:nowrap';
+    document.body.appendChild(t);
+    setTimeout(function() { t.remove(); }, 3500);
+  }
+
+  /* ══════════════════════════════════════════
+     ALL COURSES DATA + MODAL
+  ══════════════════════════════════════════ */
+  var ALL_COURSES = [
+    { title:'Web Development Bootcamp',             tags:['HTML/CSS','JavaScript','React'],   theme:'theme-dev',   icon:'fa-laptop-code',   rating:'4.9', reviews:'2.1k', price:'$99',  hours:'42', level:'Beginner',     badge:'Bestseller', badgeType:'best', yt:'G3e-cpL7ofc', instructor:'James Roberts' },
+    { title:'Artificial Intelligence Fundamentals', tags:['Python','Machine Learning'],       theme:'theme-ai',    icon:'fa-brain',         rating:'4.8', reviews:'1.4k', price:'$129', hours:'55', level:'Intermediate', badge:'New',        badgeType:'new',  yt:'JMUxmLyrhSk', instructor:'Sarah Ahmed' },
+    { title:'Digital Marketing Mastery',            tags:['SEO','Ads','Analytics'],           theme:'theme-mkt',   icon:'fa-chart-line',    rating:'4.7', reviews:'980',  price:'$89',  hours:'30', level:'All Levels',   badge:'',           badgeType:'',     yt:'nU-IIXBWlS4', instructor:'Maya Patel' },
+    { title:'Bootstrap UI Design',                  tags:['Bootstrap','CSS','Responsive'],   theme:'theme-dev',   icon:'fa-layer-group',   rating:'4.6', reviews:'750',  price:'$69',  hours:'20', level:'Beginner',     badge:'',           badgeType:'',     yt:'hnCmSXCZGoA', instructor:'Alex Chen' },
+    { title:'Python for Beginners',                 tags:['Python','Programming'],            theme:'theme-py',    icon:'fa-code',          rating:'4.8', reviews:'3.2k', price:'$79',  hours:'35', level:'Beginner',     badge:'Bestseller', badgeType:'best', yt:'rfscVS0vtbw', instructor:'Chris Williams' },
+    { title:'Data Science with Python',             tags:['Python','Pandas','NumPy'],         theme:'theme-ds',    icon:'fa-database',      rating:'4.7', reviews:'1.1k', price:'$119', hours:'48', level:'Intermediate', badge:'New',        badgeType:'new',  yt:'ua-CiDNNj30', instructor:'Dr. Priya Sharma' },
+    { title:'React JS Complete Guide',              tags:['React','JavaScript','JSX'],        theme:'theme-react', icon:'fa-atom',          rating:'4.9', reviews:'1.8k', price:'$109', hours:'40', level:'Intermediate', badge:'',           badgeType:'',     yt:'w7ejDZ8SWv8', instructor:'Daniel Kim' },
+    { title:'SEO Masterclass',                      tags:['SEO','Google','Analytics'],        theme:'theme-seo',   icon:'fa-search',        rating:'4.5', reviews:'620',  price:'$59',  hours:'18', level:'All Levels',   badge:'',           badgeType:'',     yt:'xsVTqzratPs', instructor:'Emma Johnson' },
+    { title:'Machine Learning A-Z',                 tags:['ML','Python','TensorFlow'],        theme:'theme-ml',    icon:'fa-robot',         rating:'4.8', reviews:'2.5k', price:'$139', hours:'60', level:'Advanced',     badge:'Bestseller', badgeType:'best', yt:'GwIo3gDZCVQ', instructor:'Prof. Liu Wei' }
+  ];
+
+  /* ── YouTube Modal ── */
+  var ytOverlay = document.getElementById('ytOverlay');
+  var ytFrame   = document.getElementById('ytFrame');
+  var ytTitleEl = document.getElementById('ytTitle');
+  var ytClose   = document.getElementById('ytClose');
+
+  function openYT(id, title) {
+    ytFrame.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0';
+    ytTitleEl.textContent = title || 'Course Preview';
+    ytOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    ytClose.focus();
+  }
+  function closeYT() {
+    ytOverlay.classList.remove('open'); ytFrame.src = '';
+    if (!acOverlay.classList.contains('open')) document.body.style.overflow = '';
+  }
+  ytClose.addEventListener('click', closeYT);
+  ytOverlay.addEventListener('click', function(e){ if(e.target===ytOverlay) closeYT(); });
+
+  document.querySelectorAll('.course-card[data-yt]').forEach(function(card){
+    card.addEventListener('click', function(){ openYT(this.dataset.yt, this.dataset.ytitle); });
+    card.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openYT(this.dataset.yt, this.dataset.ytitle); } });
+  });
+  document.querySelectorAll('[data-yt]').forEach(function(el){
+    if(el.classList.contains('course-card')) return;
+    el.addEventListener('click', function(e){ e.preventDefault(); openYT(this.dataset.yt, this.dataset.ytitle); });
+  });
+
+  /* ── All Courses Modal ── */
+  var acOverlay = document.getElementById('acOverlay');
+  var acClose   = document.getElementById('acClose');
+  var acGrid    = document.getElementById('acGrid');
+
+  function buildAllCourses(){
+    acGrid.innerHTML = ALL_COURSES.map(function(c){
+      var badgeHtml = c.badge ? '<span class="ac-badge '+c.badgeType+'">'+c.badge+'</span>' : '';
+      var tagsHtml  = c.tags.map(function(t){ return '<span>'+t+'</span>'; }).join('');
+      var hasQuiz   = !!QUIZ_DATA[c.title];
+      var quizBtnHtml = hasQuiz
+        ? '<button class="ac-quiz-btn" onclick="event.stopPropagation();openQuiz(\''+c.title.replace(/'/g,"\\'")+'\')" ><i class="fas fa-tasks"></i> Take Quiz &amp; Earn Certificate</button>'
+        : '<button class="ac-quiz-btn" style="opacity:.45;cursor:not-allowed" disabled><i class="fas fa-clock"></i> Quiz Coming Soon</button>';
+      return '<div class="ac-card" data-yt="'+c.yt+'" data-ytitle="'+c.title+'" tabindex="0" role="button" aria-label="'+c.title+', '+c.price+'">'
+        +'<div class="ac-img-wrap '+c.theme+'"><i class="fas '+c.icon+'" style="color:rgba(255,255,255,0.7)"></i></div>'
+        +'<div class="ac-body">'+badgeHtml+'<div class="ac-tags">'+tagsHtml+'</div>'
+        +'<h3>'+c.title+'</h3>'
+        +'<div class="ac-meta"><span class="ac-rating"><i class="fas fa-star"></i> '+c.rating+' <span style="color:var(--clr-muted);font-weight:400">('+c.reviews+')</span></span>'
+        +'<span class="ac-price">'+c.price+'</span></div>'
+        +'<div class="ac-info"><span><i class="fas fa-clock"></i> '+c.hours+' hrs</span><span><i class="fas fa-layer-group"></i> '+c.level+'</span></div>'
+        + quizBtnHtml
+        +'</div></div>';
+    }).join('');
+    acGrid.querySelectorAll('.ac-card').forEach(function(card){
+      card.addEventListener('click', function(e){
+        if(e.target.closest('.ac-quiz-btn')) return;
+        openYT(this.dataset.yt, this.dataset.ytitle);
+      });
+      card.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openYT(this.dataset.yt, this.dataset.ytitle); }
+      });
+    });
+  }
+
+  function openAllCourses(){
+    buildAllCourses();
+    acOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    acClose.focus();
+  }
+  function closeAllCourses(){
+    acOverlay.classList.remove('open');
+    if (!ytOverlay.classList.contains('open')) document.body.style.overflow = '';
+  }
+  window.openAllCoursesGlobal = openAllCourses;
+
+  document.getElementById('viewAllBtn').addEventListener('click', openAllCourses);
+  document.getElementById('ctaStartFree').addEventListener('click', openAllCourses);
+  ['footerPricing','footerBlog'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.addEventListener('click', function(e){ e.preventDefault(); openAllCourses(); });
+  });
+  acClose.addEventListener('click', closeAllCourses);
+  acOverlay.addEventListener('click', function(e){ if(e.target===acOverlay) closeAllCourses(); });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape'){
+      if(loginOverlay.classList.contains('open')){ closeLogin(); return; }
+      if(nameOverlay.classList.contains('open')){ nameOverlay.classList.remove('open'); return; }
+      closeYT(); closeAllCourses(); closeQuiz(); closeCert();
+    }
+  });
+
+  /* ── Header scroll ── */
+  var header = document.getElementById('header');
+  function onScroll(){ header.classList.toggle('scrolled', window.scrollY>60); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ── Mobile nav ── */
+  var hamburger = document.getElementById('hamburger');
+  var navMenu   = document.getElementById('navMenu');
+  function closeNav(){
+    navMenu.classList.remove('open'); hamburger.classList.remove('active');
+    hamburger.setAttribute('aria-expanded','false');
+    if (!ytOverlay.classList.contains('open') && !acOverlay.classList.contains('open')) document.body.style.overflow = '';
+  }
+  hamburger.addEventListener('click', function(){
+    var isOpen = navMenu.classList.toggle('open');
+    hamburger.classList.toggle('active', isOpen);
+    hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  navMenu.querySelectorAll('a').forEach(function(link){
+    link.addEventListener('click', function(){
+      if(window.innerWidth <= 768 && link.closest('.has-dropdown') && !link.closest('.dropdown')) return;
+      closeNav();
+    });
+  });
+  document.addEventListener('click', function(e){ if(!header.contains(e.target)) closeNav(); });
+  document.querySelectorAll('.has-dropdown').forEach(function(item){
+    item.querySelector(':scope > a').addEventListener('click', function(e){
+      if(window.innerWidth <= 768){ e.preventDefault(); e.stopPropagation(); item.classList.toggle('open'); }
+    });
+  });
+
+  /* ── Smooth scroll ── */
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor){
+    anchor.addEventListener('click', function(e){
+      var sel = this.getAttribute('href');
+      if(sel==='#'||sel==='') return;
+      var target = document.querySelector(sel);
+      if(!target) return;
+      e.preventDefault();
+      var navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 72;
+      window.scrollTo({top: target.getBoundingClientRect().top + window.scrollY - navH, behavior:'smooth'});
+    });
+  });
+
+  /* ── Reveal observer ── */
+  var countersTriggered = false;
+  if ('IntersectionObserver' in window) {
+    var revealObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(!entry.isIntersecting) return;
+        entry.target.classList.add('in-view');
+        if(entry.target.id==='stats' && !countersTriggered){ countersTriggered=true; animateCounters(); }
+        revealObs.unobserve(entry.target);
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ revealObs.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in-view'); });
+    animateCounters();
+  }
+
+  function animateCounters(){
+    var dur = 1800;
+    document.querySelectorAll('.stat-number').forEach(function(el){
+      var target = parseFloat(el.dataset.target);
+      var decimal = (target%1)!==0;
+      var t0 = performance.now();
+      function step(now){
+        var p = Math.min((now-t0)/dur,1);
+        var ease = 1-Math.pow(1-p,3);
+        el.textContent = decimal ? (target*ease).toFixed(1) : Math.round(target*ease).toLocaleString();
+        if(p<1) requestAnimationFrame(step);
+        else el.textContent = decimal ? target.toFixed(1) : target.toLocaleString();
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* ── Course filters ── */
+  var filterBtns  = document.querySelectorAll('.filter-btn');
+  var courseCards = document.querySelectorAll('.course-card');
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.classList.remove('active'); b.removeAttribute('aria-pressed'); });
+      btn.classList.add('active'); btn.setAttribute('aria-pressed','true');
+      var f = btn.dataset.filter;
+      courseCards.forEach(function(card){ card.classList.toggle('hidden', !(f==='all' || card.dataset.cat===f)); });
+    });
+  });
+
+  /* ── Scroll spy ── */
+  var sections = document.querySelectorAll('section[id]');
+  var navLinks = document.querySelectorAll('.nav-menu a[href^="#"]');
+  if ('IntersectionObserver' in window) {
+    var spyObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          navLinks.forEach(function(link){ link.classList.toggle('active', link.getAttribute('href')==='#'+entry.target.id); });
+        }
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    sections.forEach(function(s){ spyObs.observe(s); });
+  }
+
+})();
+
+var style = document.createElement('style');
+style.textContent = '@media print { body > *:not(.cert-overlay) { display:none !important; } .cert-overlay { position:static !important; background:none !important; display:block !important; } .cert-box { box-shadow:none !important; border:none !important; width:100% !important; } .cert-modal-head, .cert-actions { display:none !important; } #certCanvas { padding:1rem !important; } }';
+document.head.appendChild(style);
+</script>
+</body>
+</html>
